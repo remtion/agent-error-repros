@@ -137,8 +137,8 @@ export function runCell(dir, spec, cell, env = process.env) {
   let install = { ok: true, note: "" };
   if (list.length) {
     const r = spec.runtime === "node"
-      ? (fs.writeFileSync(path.join(work, "package.json"), '{"private":true,"type":"module"}\n'), spawnSync("npm", ["install", "--no-audit", "--no-fund", "--ignore-scripts", "--silent", ...list], { cwd: work, encoding: "utf8", shell: process.platform === "win32", timeout: 300_000 }))
-      : spawnSync(py, ["-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--target", path.join(work, "_deps"), ...list.map((p) => p.replace(/@(?=[^@]*$)/, "=="))], { cwd: work, encoding: "utf8", timeout: 300_000 });
+      ? (fs.writeFileSync(path.join(work, "package.json"), '{"private":true,"type":"module"}\n'), spawnSync("npm", ["install", "--no-audit", "--no-fund", "--ignore-scripts", "--silent", ...list], { cwd: work, encoding: "utf8", shell: process.platform === "win32", timeout: 600_000 })) // Windows install of 12 packages ran to ~300 s
+      : spawnSync(py, ["-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--target", path.join(work, "_deps"), ...list.map((p) => p.replace(/@(?=[^@]*$)/, "=="))], { cwd: work, encoding: "utf8", timeout: 600_000 });
     if (r.status !== 0) install = { ok: false, note: String(r.stderr || r.error?.message || "install failed").trim().split(/\r?\n/).pop().slice(0, 200) };
   }
   const runs = [], childEnv = { ...env, MATRIX_PARAM: cell.param, MATRIX_CELL_ID: cell.id, ...(spec.runtime === "python" ? { PYTHONPATH: path.join(work, "_deps") } : {}) };
@@ -147,7 +147,7 @@ export function runCell(dir, spec, cell, env = process.env) {
     const r = spawnSync(spec.runtime === "node" ? process.execPath : py, [spec.script], { cwd: work, encoding: "utf8", timeout: spec.timeout_s * 1000, env: childEnv });
     runs.push({ exit: r.status, timed_out: r.error?.code === "ETIMEDOUT", line: lastJsonLine(r.stdout), seconds: Math.round((Date.now() - t0) / 100) / 10 });
   }
-  fs.rmSync(work, { recursive: true, force: true });
+  try { fs.rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* Windows: a killed install may still hold a file */ }
   const value = install.ok ? fold(runs.map((r) => r.line), spec.aggregate, runs) : null;
   const actual = spec.runtime === "node" ? process.version : String(spawnSync(py, ["--version"], { encoding: "utf8" }).stdout).trim();
   const executor = EXECUTOR.test(env.MATRIX_EXECUTOR ?? "") ? env.MATRIX_EXECUTOR : "local";
