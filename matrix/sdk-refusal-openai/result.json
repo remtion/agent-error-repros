@@ -1,0 +1,342 @@
+{
+  "title": "OpenAI SDK: refusal, empty, broken stream, model snapshot and 429 responses (mock)",
+  "kind": "check",
+  "source": "own",
+  "measured": "2026-12-20",
+  "aggregate": "exact",
+  "repeats": 3,
+  "cells": [
+    {
+      "id": "ubuntu_22_openai-4.104.0_p0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@4.104.0",
+      "param": "http_200_refusal",
+      "value": {
+        "target": "openai@4.104.0",
+        "scenario": "http_200_refusal",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": "stop",
+          "refusal_present": true,
+          "content_null": true,
+          "model": "gpt-7.2",
+          "usage_in": 412,
+          "usage_out": 0
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-4.104.0_p1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@4.104.0",
+      "param": "empty_response",
+      "value": {
+        "target": "openai@4.104.0",
+        "scenario": "empty_response",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "choices": 0,
+          "text_len": 0,
+          "model": "gpt-7.2",
+          "usage_out": 0
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-4.104.0_p2",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@4.104.0",
+      "param": "stream_interrupted",
+      "value": {
+        "target": "openai@4.104.0",
+        "scenario": "stream_interrupted",
+        "throws": true,
+        "error": "Error",
+        "error_status": null,
+        "error_code": "ERR_STREAM_PREMATURE_CLOSE",
+        "silent_success": false,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "text_len": 7,
+          "terminal_event": false,
+          "stream_events": 2
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-4.104.0_p3",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@4.104.0",
+      "param": "official_fallback",
+      "value": {
+        "target": "openai@4.104.0",
+        "scenario": "official_fallback",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "model": "gpt-7.2-2026-11-01",
+          "served_model_preserved": true,
+          "text_len": 16,
+          "usage_in": 610,
+          "usage_out": 32,
+          "usage_total": 642
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-4.104.0_p4",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@4.104.0",
+      "param": "usage_billing_fields",
+      "value": {
+        "target": "openai@4.104.0",
+        "scenario": "usage_billing_fields",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": null,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "model": "gpt-7.2",
+          "text_len": 20,
+          "usage_in": 1100,
+          "usage_out": 50,
+          "usage_total": 1150,
+          "usage_cache_read": 800,
+          "usage_cache_write": 200,
+          "usage_reasoning": 10
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-4.104.0_p5",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@4.104.0",
+      "param": "rate_limit_429",
+      "value": {
+        "target": "openai@4.104.0",
+        "scenario": "rate_limit_429",
+        "throws": true,
+        "error": "RateLimitError",
+        "error_status": 429,
+        "error_code": "rate_limit_exceeded",
+        "silent_success": false,
+        "http": "429",
+        "requests": 3,
+        "signal": {
+          "waited_ge_900ms": true
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-7.80.0_p0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@7.80.0",
+      "param": "http_200_refusal",
+      "value": {
+        "target": "openai@7.80.0",
+        "scenario": "http_200_refusal",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": "stop",
+          "refusal_present": true,
+          "content_null": true,
+          "model": "gpt-7.2",
+          "usage_in": 412,
+          "usage_out": 0
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-7.80.0_p1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@7.80.0",
+      "param": "empty_response",
+      "value": {
+        "target": "openai@7.80.0",
+        "scenario": "empty_response",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "choices": 0,
+          "text_len": 0,
+          "model": "gpt-7.2",
+          "usage_out": 0
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-7.80.0_p2",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@7.80.0",
+      "param": "stream_interrupted",
+      "value": {
+        "target": "openai@7.80.0",
+        "scenario": "stream_interrupted",
+        "throws": true,
+        "error": "TypeError",
+        "error_status": null,
+        "error_code": null,
+        "silent_success": false,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "text_len": 7,
+          "terminal_event": false,
+          "stream_events": 2
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-7.80.0_p3",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@7.80.0",
+      "param": "official_fallback",
+      "value": {
+        "target": "openai@7.80.0",
+        "scenario": "official_fallback",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "model": "gpt-7.2-2026-11-01",
+          "served_model_preserved": true,
+          "text_len": 16,
+          "usage_in": 610,
+          "usage_out": 32,
+          "usage_total": 642
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-7.80.0_p4",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@7.80.0",
+      "param": "usage_billing_fields",
+      "value": {
+        "target": "openai@7.80.0",
+        "scenario": "usage_billing_fields",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": null,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "model": "gpt-7.2",
+          "text_len": 20,
+          "usage_in": 1100,
+          "usage_out": 50,
+          "usage_total": 1150,
+          "usage_cache_read": 800,
+          "usage_cache_write": 200,
+          "usage_reasoning": 10
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_openai-7.80.0_p5",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "openai@7.80.0",
+      "param": "rate_limit_429",
+      "value": {
+        "target": "openai@7.80.0",
+        "scenario": "rate_limit_429",
+        "throws": true,
+        "error": "RateLimitError",
+        "error_status": 429,
+        "error_code": "rate_limit_exceeded",
+        "silent_success": false,
+        "http": "429",
+        "requests": 3,
+        "signal": {
+          "waited_ge_900ms": true
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    }
+  ]
+}
