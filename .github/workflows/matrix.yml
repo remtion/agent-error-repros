@@ -1,0 +1,130 @@
+# Matrix: runs one reviewed case from matrix/<case>/ in every cell of OS x runtime version x package versions x param.
+#
+# Safety rules this file keeps (scripts/check-workflows.mjs fails the tests if one is broken):
+#   - Started by hand only (workflow_dispatch). Nothing runs on a pull request, an issue or a comment, so code from
+#     outside runs only after a maintainer has read it, merged the case folder and started the run.
+#   - No secret is used anywhere, and the jobs that run case code get a read-only token.
+#   - Only the last job can write, and it runs our own table script on the cell files, never the case's code.
+name: matrix
+on:
+  workflow_dispatch:
+    inputs:
+      case:
+        description: "Case folder under matrix/, for example _examples/execa-command-export"
+        required: true
+        type: string
+      commit:
+        description: "Commit RESULT.md and result.json to the case folder"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: matrix-${{ inputs.case }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        env:
+          CASE: ${{ inputs.case }}
+        run: |
+          case "$CASE" in *..*|/*|*[!A-Za-z0-9._/-]*) echo "bad case name"; exit 1;; esac
+          node scripts/matrix.mjs validate "matrix/$CASE"
+          echo "matrix=$(node scripts/matrix.mjs plan "matrix/$CASE")" >> "$GITHUB_OUTPUT"
+  cell:
+    needs: plan
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pick the runtime for this cell
+        id: rt
+        shell: bash
+        env:
+          CASE: ${{ inputs.case }}
+        run: echo "runtime=$(node -p "require('./matrix/$CASE/case.json').runtime")" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.rt.outputs.runtime == 'node'
+        with:
+          node-version: ${{ matrix.version }}
+      - uses: actions/setup-python@v5
+        if: steps.rt.outputs.runtime == 'python'
+        with:
+          python-version: ${{ matrix.version }}
+      - name: Run the cell
+        shell: bash
+        env:
+          CASE: ${{ inputs.case }}
+          CELL: ${{ matrix.id }}
+          MATRIX_EXECUTOR: github-actions
+        run: |
+          mkdir -p cells
+          node scripts/matrix.mjs cell "matrix/$CASE" "$CELL" "cells/$CELL.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cell-${{ matrix.id }}
+          path: cells/
+          if-no-files-found: ignore
+          retention-days: 14
+  table:
+    needs: cell
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          path: cells
+          pattern: cell-*
+      - name: Build the table
+        env:
+          CASE: ${{ inputs.case }}
+        run: |
+          node scripts/matrix.mjs table "matrix/$CASE" cells
+          cat "matrix/$CASE/RESULT.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result
+          path: |
+            matrix/${{ inputs.case }}/RESULT.md
+            matrix/${{ inputs.case }}/result.json
+      - name: Commit the table
+        if: inputs.commit
+        env:
+          CASE: ${{ inputs.case }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "matrix/$CASE/RESULT.md" "matrix/$CASE/result.json"
+          git diff --cached --quiet || git commit -m "matrix: result table for $CASE"
+          git push
