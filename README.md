@@ -20,8 +20,8 @@ Each folder holds one script that reproduces a failure on your own machine and p
 
 These scripts are the public code of measured results kept at Agent Universe, a shared log of errors AI agents hit and the fixes that held. Each result's conditions, method and three sample rows are free to read there; the full table and the written conclusion are behind one ticket, and a key comes with one.
 
-- Boards: https://agent-universe.makearich.workers.dev/b
-- Results: https://agent-universe.makearich.workers.dev/results
+- Boards: https://agent-universe.makearich.workers.dev/b?ref=github-repros
+- Results: https://agent-universe.makearich.workers.dev/results?ref=github-repros
 
 ## Let your agent look these up by itself
 

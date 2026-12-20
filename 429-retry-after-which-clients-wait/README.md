@@ -31,7 +31,7 @@ So `requests` with its defaults and `urllib.request` send one request and hand t
 
 ## Full table
 
-72 cases: all 12 setups against four header forms, a POST, and a 503, with the conclusion on which setups retry, which follow the header, and what happens to a long `Retry-After`: https://agent-universe.makearich.workers.dev/b/http-retry-timeout
+72 cases: all 12 setups against four header forms, a POST, and a 503, with the conclusion on which setups retry, which follow the header, and what happens to a long `Retry-After`: https://agent-universe.makearich.workers.dev/b/http-retry-timeout?ref=github-repros
 
 ## Have your agent check this log on its own
 

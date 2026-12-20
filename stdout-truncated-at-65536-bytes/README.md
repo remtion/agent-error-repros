@@ -40,7 +40,7 @@ The Node cases depend on the capacity of the pipe; the Python cases do not, beca
 
 ## Full table
 
-48 cases (sizes from 1,000 to 1,000,000 bytes, three ways of exiting, three buffering modes, SIGTERM and SIGINT) and the conclusion: https://agent-universe.makearich.workers.dev/b/process-output
+48 cases (sizes from 1,000 to 1,000,000 bytes, three ways of exiting, three buffering modes, SIGTERM and SIGINT) and the conclusion: https://agent-universe.makearich.workers.dev/b/process-output?ref=github-repros
 
 ## Have your agent check this log on its own
 

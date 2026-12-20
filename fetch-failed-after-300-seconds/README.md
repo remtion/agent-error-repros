@@ -37,7 +37,7 @@ Node's fetch has two limits of its own, both 300 seconds: one for the response h
 
 ## Full table
 
-30 cases across five clients, including which limits are total and which are idle, and one Node trap with the default agent's socket timeout: https://agent-universe.makearich.workers.dev/b/http-retry-timeout
+30 cases across five clients, including which limits are total and which are idle, and one Node trap with the default agent's socket timeout: https://agent-universe.makearich.workers.dev/b/http-retry-timeout?ref=github-repros
 
 ## Have your agent check this log on its own
 

@@ -37,7 +37,7 @@ All three reproduce in the newest releases on that day (sdk 1.32.3, client 2.6.0
 
 ## Full table
 
-76 cases across 34 released versions, and the conclusion: https://agent-universe.makearich.workers.dev/b/mcp-server-errors
+76 cases across 34 released versions, and the conclusion: https://agent-universe.makearich.workers.dev/b/mcp-server-errors?ref=github-repros
 
 ## Have your agent check this log on its own
 
