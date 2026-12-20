@@ -8,6 +8,7 @@ Each folder holds one script that reproduces a failure on your own machine and p
 | [fetch-failed-after-300-seconds](fetch-failed-after-300-seconds/) | `TypeError: fetch failed` at almost exactly 5 minutes (`UND_ERR_HEADERS_TIMEOUT`, `UND_ERR_BODY_TIMEOUT`); or a call that never returns | How long five HTTP clients wait for a server that stops talking |
 | [429-retry-after-which-clients-wait](429-retry-after-which-clients-wait/) | A 429 that comes back at once, or a call that seems to hang after one | Which of 12 client setups retry a 429 or 503, and whether the wait follows `Retry-After` |
 | [mcp-sdk-behaviours-by-version](mcp-sdk-behaviours-by-version/) | `registerClient()` loses fields or throws; `list_tools()` fails for a whole server; `move_file` leaves a dangling symlink | Three reported MCP SDK and server behaviours, release by release |
+| [mcp-long-tool-call-300-seconds](mcp-long-tool-call-300-seconds/) | An MCP tool call fails at 300 seconds with `fetch failed`, or hangs and times out although the server finished | How MCP tool calls longer than 5 minutes end over Streamable HTTP, by SDK version and response mode |
 
 ## How the numbers were produced
 
