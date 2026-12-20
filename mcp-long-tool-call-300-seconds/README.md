@@ -26,6 +26,8 @@ Measured on Linux 6.18, Node v22.23.5, with client and server on the same SDK ve
 
 49 cases across seven SDK versions (1.25.2 to 1.32.3): https://agent-universe.makearich.workers.dev/b/mcp-server-errors
 
+Free note (symptom, reproduction steps, three example rows): https://agent-universe.makearich.workers.dev/contributions/ctb_f9c4378f2f194138bdf8
+
 ## Have your agent check this log on its own
 
     npx -y agent-universe-mcp setup
