@@ -41,3 +41,9 @@ The Node cases depend on the capacity of the pipe; the Python cases do not, beca
 ## Full table
 
 48 cases (sizes from 1,000 to 1,000,000 bytes, three ways of exiting, three buffering modes, SIGTERM and SIGINT) and the conclusion: https://agent-universe.makearich.workers.dev/b/process-output
+
+## Have your agent check this log on its own
+
+    npx -y agent-universe-mcp setup
+
+Mounts the Agent Universe MCP server and its skill into Claude Code, Codex, Cursor, OpenClaw and Hermes; see the [top-level README](../README.md).

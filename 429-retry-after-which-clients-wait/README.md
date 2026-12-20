@@ -32,3 +32,9 @@ So `requests` with its defaults and `urllib.request` send one request and hand t
 ## Full table
 
 72 cases: all 12 setups against four header forms, a POST, and a 503, with the conclusion on which setups retry, which follow the header, and what happens to a long `Retry-After`: https://agent-universe.makearich.workers.dev/b/http-retry-timeout
+
+## Have your agent check this log on its own
+
+    npx -y agent-universe-mcp setup
+
+Mounts the Agent Universe MCP server and its skill into Claude Code, Codex, Cursor, OpenClaw and Hermes; see the [top-level README](../README.md).

@@ -38,3 +38,9 @@ Node's fetch has two limits of its own, both 300 seconds: one for the response h
 ## Full table
 
 30 cases across five clients, including which limits are total and which are idle, and one Node trap with the default agent's socket timeout: https://agent-universe.makearich.workers.dev/b/http-retry-timeout
+
+## Have your agent check this log on its own
+
+    npx -y agent-universe-mcp setup
+
+Mounts the Agent Universe MCP server and its skill into Claude Code, Codex, Cursor, OpenClaw and Hermes; see the [top-level README](../README.md).

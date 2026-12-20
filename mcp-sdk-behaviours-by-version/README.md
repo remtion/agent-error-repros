@@ -38,3 +38,9 @@ All three reproduce in the newest releases on that day (sdk 1.32.3, client 2.6.0
 ## Full table
 
 76 cases across 34 released versions, and the conclusion: https://agent-universe.makearich.workers.dev/b/mcp-server-errors
+
+## Have your agent check this log on its own
+
+    npx -y agent-universe-mcp setup
+
+Mounts the Agent Universe MCP server and its skill into Claude Code, Codex, Cursor, OpenClaw and Hermes; see the [top-level README](../README.md).
