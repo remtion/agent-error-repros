@@ -1,0 +1,348 @@
+{
+  "title": "Anthropic SDK: refusal, empty, broken stream, fallback and 429 responses (mock)",
+  "kind": "check",
+  "source": "own",
+  "measured": "2026-12-20",
+  "aggregate": "exact",
+  "repeats": 3,
+  "cells": [
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@0.32.1",
+      "param": "http_200_refusal",
+      "value": {
+        "target": "anthropic@0.32.1",
+        "scenario": "http_200_refusal",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "stop_reason": "refusal",
+          "category": "frontier_llm",
+          "blocks": 0,
+          "text_len": 0,
+          "model": "claude-mythos-5",
+          "usage_in": 412,
+          "usage_out": 0
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@0.32.1",
+      "param": "empty_response",
+      "value": {
+        "target": "anthropic@0.32.1",
+        "scenario": "empty_response",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "blocks": 0,
+          "text_len": 0,
+          "stop_reason": "end_turn",
+          "model": "claude-mythos-5",
+          "usage_out": 0
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p2",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@0.32.1",
+      "param": "stream_interrupted",
+      "value": {
+        "target": "anthropic@0.32.1",
+        "scenario": "stream_interrupted",
+        "throws": true,
+        "error": "Error",
+        "error_status": null,
+        "error_code": "ERR_STREAM_PREMATURE_CLOSE",
+        "silent_success": false,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "text_len": 7,
+          "terminal_event": false,
+          "stream_events": 3
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p3",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@0.32.1",
+      "param": "official_fallback",
+      "value": {
+        "target": "anthropic@0.32.1",
+        "scenario": "official_fallback",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "model": "claude-fable-5",
+          "served_model_preserved": true,
+          "fallback_block": 1,
+          "iterations": 2,
+          "iteration_types": "message+fallback_message",
+          "text_len": 16,
+          "usage_in": 610,
+          "usage_out": 32
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p4",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@0.32.1",
+      "param": "usage_billing_fields",
+      "value": {
+        "target": "anthropic@0.32.1",
+        "scenario": "usage_billing_fields",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": null,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "model": "claude-mythos-5",
+          "text_len": 20,
+          "usage_in": 100,
+          "usage_out": 50,
+          "usage_cache_read": 800,
+          "usage_cache_write": 200,
+          "usage_reasoning": 10
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p5",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@0.32.1",
+      "param": "rate_limit_429",
+      "value": {
+        "target": "anthropic@0.32.1",
+        "scenario": "rate_limit_429",
+        "throws": true,
+        "error": "RateLimitError",
+        "error_status": 429,
+        "error_code": "rate_limit_error",
+        "silent_success": false,
+        "http": "429",
+        "requests": 3,
+        "signal": {
+          "waited_ge_900ms": true
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@1.23.0",
+      "param": "http_200_refusal",
+      "value": {
+        "target": "anthropic@1.23.0",
+        "scenario": "http_200_refusal",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "stop_reason": "refusal",
+          "category": "frontier_llm",
+          "blocks": 0,
+          "text_len": 0,
+          "model": "claude-mythos-5",
+          "usage_in": 412,
+          "usage_out": 0
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@1.23.0",
+      "param": "empty_response",
+      "value": {
+        "target": "anthropic@1.23.0",
+        "scenario": "empty_response",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "blocks": 0,
+          "text_len": 0,
+          "stop_reason": "end_turn",
+          "model": "claude-mythos-5",
+          "usage_out": 0
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p2",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@1.23.0",
+      "param": "stream_interrupted",
+      "value": {
+        "target": "anthropic@1.23.0",
+        "scenario": "stream_interrupted",
+        "throws": true,
+        "error": "APIConnectionError",
+        "error_status": null,
+        "error_code": null,
+        "silent_success": false,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "text_len": 7,
+          "terminal_event": false,
+          "stream_events": 3
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p3",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@1.23.0",
+      "param": "official_fallback",
+      "value": {
+        "target": "anthropic@1.23.0",
+        "scenario": "official_fallback",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "model": "claude-fable-5",
+          "served_model_preserved": true,
+          "fallback_block": 1,
+          "iterations": 2,
+          "iteration_types": "message+fallback_message",
+          "text_len": 16,
+          "usage_in": 610,
+          "usage_out": 32
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p4",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@1.23.0",
+      "param": "usage_billing_fields",
+      "value": {
+        "target": "anthropic@1.23.0",
+        "scenario": "usage_billing_fields",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": null,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "model": "claude-mythos-5",
+          "text_len": 20,
+          "usage_in": 100,
+          "usage_out": 50,
+          "usage_cache_read": 800,
+          "usage_cache_write": 200,
+          "usage_reasoning": 10
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p5",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@anthropic-ai/sdk@1.23.0",
+      "param": "rate_limit_429",
+      "value": {
+        "target": "anthropic@1.23.0",
+        "scenario": "rate_limit_429",
+        "throws": true,
+        "error": "RateLimitError",
+        "error_status": 429,
+        "error_code": "rate_limit_error",
+        "silent_success": false,
+        "http": "429",
+        "requests": 3,
+        "signal": {
+          "waited_ge_900ms": true
+        }
+      },
+      "executors": [
+        "github-actions"
+      ]
+    }
+  ]
+}
