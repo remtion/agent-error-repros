@@ -1,0 +1,705 @@
+{
+  "schema": "matrix-result/2",
+  "title": "What an MCP server costs before its first tool call",
+  "kind": "benchmark",
+  "source": "own",
+  "measured": "2026-12-20",
+  "aggregate": "median",
+  "repeats": 3,
+  "summary": null,
+  "cells": [
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@modelcontextprotocol/server-filesystem .",
+      "value": {
+        "package": "@modelcontextprotocol/server-filesystem@1.0.0",
+        "answered": true,
+        "ready_ms": 185,
+        "ready_ms_range": "185–187",
+        "tools": 14,
+        "tool_definition_chars": 13113,
+        "instructions_chars": 0,
+        "approx_tokens": 3278
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@modelcontextprotocol/server-memory",
+      "value": {
+        "package": "@modelcontextprotocol/server-memory@1.0.0",
+        "answered": true,
+        "ready_ms": 100,
+        "ready_ms_range": "99–100",
+        "tools": 9,
+        "tool_definition_chars": 11065,
+        "instructions_chars": 0,
+        "approx_tokens": 2766
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p2",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@modelcontextprotocol/server-sequential-thinking",
+      "value": {
+        "package": "@modelcontextprotocol/server-sequential-thinking@1.0.0",
+        "answered": true,
+        "ready_ms": 107,
+        "ready_ms_range": "106–109",
+        "tools": 1,
+        "tool_definition_chars": 4642,
+        "instructions_chars": 0,
+        "approx_tokens": 1161
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p3",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@upstash/context7-mcp",
+      "value": {
+        "package": "@upstash/context7-mcp@4.9.15",
+        "answered": true,
+        "ready_ms": 376,
+        "ready_ms_range": "371–383",
+        "tools": 2,
+        "tool_definition_chars": 5891,
+        "instructions_chars": 1761,
+        "approx_tokens": 1913
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p4",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@playwright/mcp",
+      "value": {
+        "package": "@playwright/mcp@0.0.88",
+        "answered": true,
+        "ready_ms": 304,
+        "ready_ms_range": "302–308",
+        "tools": 25,
+        "tool_definition_chars": 21857,
+        "instructions_chars": 0,
+        "approx_tokens": 5464
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p5",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "chrome-devtools-mcp",
+      "value": {
+        "package": "chrome-devtools-mcp@1.17.0",
+        "answered": true,
+        "ready_ms": 252,
+        "ready_ms_range": "245–262",
+        "tools": 38,
+        "tool_definition_chars": 38292,
+        "instructions_chars": 0,
+        "approx_tokens": 9573
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p6",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "agent-universe-mcp",
+      "value": {
+        "package": "agent-universe-mcp@0.7.0",
+        "answered": true,
+        "ready_ms": 143,
+        "ready_ms_range": "140–159",
+        "tools": 3,
+        "tool_definition_chars": 6844,
+        "instructions_chars": 443,
+        "approx_tokens": 1822
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p7",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "firecrawl-mcp",
+      "value": {
+        "package": "firecrawl-mcp@3.46.0",
+        "answered": true,
+        "ready_ms": 370,
+        "ready_ms_range": "367–371",
+        "tools": 28,
+        "tool_definition_chars": 107503,
+        "instructions_chars": 1765,
+        "approx_tokens": 27317
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p8",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "exa-mcp-server",
+      "value": {
+        "package": "exa-mcp-server@3.7.0",
+        "answered": true,
+        "ready_ms": 132,
+        "ready_ms_range": "129–134",
+        "tools": 2,
+        "tool_definition_chars": 2184,
+        "instructions_chars": 0,
+        "approx_tokens": 546
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p9",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@notionhq/notion-mcp-server",
+      "value": {
+        "package": "@notionhq/notion-mcp-server@2.7.0",
+        "answered": true,
+        "ready_ms": 137,
+        "ready_ms_range": "134–138",
+        "tools": 24,
+        "tool_definition_chars": 76215,
+        "instructions_chars": 0,
+        "approx_tokens": 19054
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p10",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "tavily-mcp",
+      "value": {
+        "package": "tavily-mcp@0.2.22",
+        "answered": true,
+        "ready_ms": 284,
+        "ready_ms_range": "280–304",
+        "tools": 5,
+        "tool_definition_chars": 7694,
+        "instructions_chars": 0,
+        "approx_tokens": 1924
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk8d8cb7e4_p11",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@wonderwhy-er/desktop-commander",
+      "value": {
+        "package": "@wonderwhy-er/desktop-commander@0.3.7",
+        "answered": true,
+        "ready_ms": 318,
+        "ready_ms_range": "311–821",
+        "tools": 25,
+        "tool_definition_chars": 53512,
+        "instructions_chars": 786,
+        "approx_tokens": 13575
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p0",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@modelcontextprotocol/server-filesystem .",
+      "value": {
+        "package": "@modelcontextprotocol/server-filesystem@1.0.0",
+        "answered": true,
+        "ready_ms": 259,
+        "ready_ms_range": "216–452",
+        "tools": 14,
+        "tool_definition_chars": 13113,
+        "instructions_chars": 0,
+        "approx_tokens": 3278
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p1",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@modelcontextprotocol/server-memory",
+      "value": {
+        "package": "@modelcontextprotocol/server-memory@1.0.0",
+        "answered": true,
+        "ready_ms": 126,
+        "ready_ms_range": "114–156",
+        "tools": 9,
+        "tool_definition_chars": 11065,
+        "instructions_chars": 0,
+        "approx_tokens": 2766
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p2",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@modelcontextprotocol/server-sequential-thinking",
+      "value": {
+        "package": "@modelcontextprotocol/server-sequential-thinking@1.0.0",
+        "answered": true,
+        "ready_ms": 279,
+        "ready_ms_range": "256–291",
+        "tools": 1,
+        "tool_definition_chars": 4642,
+        "instructions_chars": 0,
+        "approx_tokens": 1161
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p3",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@upstash/context7-mcp",
+      "value": {
+        "package": "@upstash/context7-mcp@4.9.15",
+        "answered": true,
+        "ready_ms": 282,
+        "ready_ms_range": "280–465",
+        "tools": 2,
+        "tool_definition_chars": 5891,
+        "instructions_chars": 1761,
+        "approx_tokens": 1913
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p4",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@playwright/mcp",
+      "value": {
+        "package": "@playwright/mcp@0.0.88",
+        "answered": true,
+        "ready_ms": 495,
+        "ready_ms_range": "383–625",
+        "tools": 25,
+        "tool_definition_chars": 21857,
+        "instructions_chars": 0,
+        "approx_tokens": 5464
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p5",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "chrome-devtools-mcp",
+      "value": {
+        "package": "chrome-devtools-mcp@1.17.0",
+        "answered": true,
+        "ready_ms": 219,
+        "ready_ms_range": "153–226",
+        "tools": 38,
+        "tool_definition_chars": 38292,
+        "instructions_chars": 0,
+        "approx_tokens": 9573
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p6",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "agent-universe-mcp",
+      "value": {
+        "package": "agent-universe-mcp@0.7.0",
+        "answered": true,
+        "ready_ms": 234,
+        "ready_ms_range": "199–239",
+        "tools": 3,
+        "tool_definition_chars": 6844,
+        "instructions_chars": 443,
+        "approx_tokens": 1822
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p7",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "firecrawl-mcp",
+      "value": {
+        "package": "firecrawl-mcp@3.46.0",
+        "answered": true,
+        "ready_ms": 551,
+        "ready_ms_range": "444–566",
+        "tools": 28,
+        "tool_definition_chars": 107503,
+        "instructions_chars": 1765,
+        "approx_tokens": 27317
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p8",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "exa-mcp-server",
+      "value": {
+        "package": "exa-mcp-server@3.7.0",
+        "answered": true,
+        "ready_ms": 138,
+        "ready_ms_range": "130–149",
+        "tools": 2,
+        "tool_definition_chars": 2184,
+        "instructions_chars": 0,
+        "approx_tokens": 546
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p9",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@notionhq/notion-mcp-server",
+      "value": {
+        "package": "@notionhq/notion-mcp-server@2.7.0",
+        "answered": true,
+        "ready_ms": 158,
+        "ready_ms_range": "147–171",
+        "tools": 24,
+        "tool_definition_chars": 76215,
+        "instructions_chars": 0,
+        "approx_tokens": 19054
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p10",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "tavily-mcp",
+      "value": {
+        "package": "tavily-mcp@0.2.22",
+        "answered": true,
+        "ready_ms": 289,
+        "ready_ms_range": "283–408",
+        "tools": 5,
+        "tool_definition_chars": 7694,
+        "instructions_chars": 0,
+        "approx_tokens": 1924
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "macos_22_pk8d8cb7e4_p11",
+      "os": "macos-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@wonderwhy-er/desktop-commander",
+      "value": {
+        "package": "@wonderwhy-er/desktop-commander@0.3.7",
+        "answered": true,
+        "ready_ms": 619,
+        "ready_ms_range": "365–1605",
+        "tools": 25,
+        "tool_definition_chars": 53584,
+        "instructions_chars": 786,
+        "approx_tokens": 13593
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p0",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@modelcontextprotocol/server-filesystem .",
+      "value": {
+        "package": "@modelcontextprotocol/server-filesystem@1.0.0",
+        "answered": true,
+        "ready_ms": 364,
+        "ready_ms_range": "344–370",
+        "tools": 14,
+        "tool_definition_chars": 13113,
+        "instructions_chars": 0,
+        "approx_tokens": 3278
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p1",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@modelcontextprotocol/server-memory",
+      "value": null,
+      "executors": [],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p2",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@modelcontextprotocol/server-sequential-thinking",
+      "value": null,
+      "executors": [],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p3",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@upstash/context7-mcp",
+      "value": null,
+      "executors": [],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p4",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@playwright/mcp",
+      "value": null,
+      "executors": [],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p5",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "chrome-devtools-mcp",
+      "value": null,
+      "executors": [],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p6",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "agent-universe-mcp",
+      "value": null,
+      "executors": [],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p7",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "firecrawl-mcp",
+      "value": null,
+      "executors": [],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p8",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "exa-mcp-server",
+      "value": {
+        "package": "exa-mcp-server@3.7.0",
+        "answered": true,
+        "ready_ms": 166,
+        "ready_ms_range": "162–169",
+        "tools": 2,
+        "tool_definition_chars": 2184,
+        "instructions_chars": 0,
+        "approx_tokens": 546
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p9",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@notionhq/notion-mcp-server",
+      "value": null,
+      "executors": [],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p10",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "tavily-mcp",
+      "value": {
+        "package": "tavily-mcp@0.2.22",
+        "answered": true,
+        "ready_ms": 459,
+        "ready_ms_range": "444–479",
+        "tools": 5,
+        "tool_definition_chars": 7694,
+        "instructions_chars": 0,
+        "approx_tokens": 1924
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "windows_22_pk8d8cb7e4_p11",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-filesystem@1.0.0,@modelcontextprotocol/server-memory@1.0.0,@modelcontextprotocol/server-sequential-thinking@1.0.0,@upstash/context7-mcp@4.9.15,@playwright/mcp@0.0.88,chrome-devtools-mcp@1.17.0,agent-universe-mcp@0.7.0,firecrawl-mcp@3.46.0,exa-mcp-server@3.7.0,@notionhq/notion-mcp-server@2.7.0,tavily-mcp@0.2.22,@wonderwhy-er/desktop-commander@0.3.7",
+      "param": "@wonderwhy-er/desktop-commander",
+      "value": null,
+      "executors": [],
+      "reproduced": 0,
+      "reviewed": 0
+    }
+  ]
+}
