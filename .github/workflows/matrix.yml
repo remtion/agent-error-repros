@@ -110,7 +110,7 @@ jobs:
         env:
           CASE: ${{ inputs.case }}
         run: |
-          node scripts/matrix.mjs table "matrix/$CASE" cells
+          node scripts/matrix.mjs table "matrix/$CASE" cells "handed-in/$CASE"
           cat "matrix/$CASE/RESULT.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
