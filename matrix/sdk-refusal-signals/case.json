@@ -1,0 +1,52 @@
+{
+  "title": "What a caller can still see after a chat-completion response that is not a plain success",
+  "question": "For each client library: is a refusal, an empty answer, a cut-off answer or a different serving model still visible in what the library returns, and does the library send extra requests by itself?",
+  "kind": "check",
+  "source": "own",
+  "runtime": "python",
+  "versions": [
+    "3.13"
+  ],
+  "os": [
+    "ubuntu-latest"
+  ],
+  "script": "sdk.py",
+  "packages": {
+    "openai": [
+      "3.74.1"
+    ],
+    "litellm": [
+      "1.114.2"
+    ],
+    "langchain-openai": [
+      "1.8.11"
+    ]
+  },
+  "params": [
+    "openai|ok",
+    "openai|empty",
+    "openai|refusal_field",
+    "openai|content_filter",
+    "openai|length",
+    "openai|fallback_model",
+    "openai|stream_cut",
+    "litellm|ok",
+    "litellm|empty",
+    "litellm|refusal_field",
+    "litellm|content_filter",
+    "litellm|length",
+    "litellm|fallback_model",
+    "litellm|stream_cut",
+    "langchain|ok",
+    "langchain|empty",
+    "langchain|refusal_field",
+    "langchain|content_filter",
+    "langchain|length",
+    "langchain|fallback_model",
+    "langchain|stream_cut"
+  ],
+  "aggregate": "exact",
+  "repeats": 2,
+  "timeout_s": 180,
+  "reviewed_by": "remtion"
+}

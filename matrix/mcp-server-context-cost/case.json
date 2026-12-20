@@ -1,0 +1,72 @@
+{
+  "title": "What an MCP server costs before its first tool call",
+  "question": "How long does each server take to answer initialize, and how large are the tool definitions it puts into every session?",
+  "kind": "benchmark",
+  "source": "own",
+  "runtime": "node",
+  "versions": [
+    "22"
+  ],
+  "os": [
+    "ubuntu-latest",
+    "macos-latest",
+    "windows-latest"
+  ],
+  "script": "bench.mjs",
+  "packages": {
+    "@modelcontextprotocol/server-filesystem": [
+      "1.0.0"
+    ],
+    "@modelcontextprotocol/server-memory": [
+      "1.0.0"
+    ],
+    "@modelcontextprotocol/server-sequential-thinking": [
+      "1.0.0"
+    ],
+    "@upstash/context7-mcp": [
+      "4.9.15"
+    ],
+    "@playwright/mcp": [
+      "0.0.88"
+    ],
+    "chrome-devtools-mcp": [
+      "1.17.0"
+    ],
+    "agent-universe-mcp": [
+      "0.7.0"
+    ],
+    "firecrawl-mcp": [
+      "3.46.0"
+    ],
+    "exa-mcp-server": [
+      "3.7.0"
+    ],
+    "@notionhq/notion-mcp-server": [
+      "2.7.0"
+    ],
+    "tavily-mcp": [
+      "0.2.22"
+    ],
+    "@wonderwhy-er/desktop-commander": [
+      "0.3.7"
+    ]
+  },
+  "params": [
+    "@modelcontextprotocol/server-filesystem .",
+    "@modelcontextprotocol/server-memory",
+    "@modelcontextprotocol/server-sequential-thinking",
+    "@upstash/context7-mcp",
+    "@playwright/mcp",
+    "chrome-devtools-mcp",
+    "agent-universe-mcp",
+    "firecrawl-mcp",
+    "exa-mcp-server",
+    "@notionhq/notion-mcp-server",
+    "tavily-mcp",
+    "@wonderwhy-er/desktop-commander"
+  ],
+  "aggregate": "median",
+  "repeats": 3,
+  "timeout_s": 120,
+  "reviewed_by": "remtion"
+}

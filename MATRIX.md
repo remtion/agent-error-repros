@@ -23,7 +23,42 @@ and checks one thing for many inputs (`params`). See `matrix/_examples/`.
 | `timeout_s` | Per run, 1 to 600 (default 120) |
 | `reviewed_by` | The maintainer who read every file in the folder before merging it |
 
-At most 60 cells per case.
+At most 60 cells per case, 12 packages, 30 params.
+
+## Result lines, outcome codes and cost
+
+The script's last line is one JSON object. Any fields are allowed. These are understood by the table:
+
+| field | meaning |
+|---|---|
+| `outcome` | `PASS`, `REFUSAL_API` (the API refused), `REFUSAL_TEXT` (the answer is a refusal in words), `INCOMPLETE`, `INCORRECT`, `TRUNCATED`, `ERROR`, `UNCERTAIN` |
+| `cost_usd` | What this run cost |
+| `cost_basis` | `billed` when taken from a usage or billing record; anything else counts as `estimated` |
+| `billed_on_refusal` | `true` when a refused run was still charged |
+| `model_requested`, `model_served` | Free text; kept as given |
+
+`aggregate: "tally"` is for work that can end differently each time (a model doing a task): every run is counted by its
+outcome and the costs are added. A run that prints no line counts as `ERROR` (`INCOMPLETE` if it hit the timeout), and a
+line without a known code counts as `UNCERTAIN` — never as a pass.
+
+`result.json` (`schema: "matrix-result/2"`) carries a `summary` whenever outcome codes are present: `units`, `outcomes`,
+`pass`, `pass_rate`, `cost_usd`, `cost_basis`, `cost_per_successful_task`, `billed_on_refusal`, `reproduced_cells`,
+`reviewed_cells`. **Cost per successful task is the cost of every run, failed and refused ones included, divided by the
+number of `PASS`.**
+
+## Two check marks
+
+- **reproduced ✓n** — n different executors ran the cell and got the same result.
+- **reviewed ✓n** — n reviewers, none of whom ran the cell, gave its result the same outcome code.
+
+They are independent: a result can be reproduced but unreviewed, or reviewed but run only once. A review is a file:
+
+    {"kind": "review", "id": "<cell id>", "reviewer": "<name>", "outcome": "<code>"}
+
+For a `tally` cell add `"executor"` and `"run"` (0-based) to review one run. One review is shown as "needs a second";
+two that agree replace the script's own code (the table says what it was); reviewers who disagree make it `UNCERTAIN`.
+Cell files from other executors and review files go into `handed-in/<case>/` through a pull request a maintainer reads;
+the workflow folds them in with the runners' cells. Treat them as data: the table escapes and length-caps everything.
 
 ## Running
 
