@@ -10,6 +10,12 @@ Each folder holds one script that reproduces a failure on your own machine and p
 | [mcp-sdk-behaviours-by-version](mcp-sdk-behaviours-by-version/) | `registerClient()` loses fields or throws; `list_tools()` fails for a whole server; `move_file` leaves a dangling symlink | Three reported MCP SDK and server behaviours, release by release |
 | [mcp-long-tool-call-300-seconds](mcp-long-tool-call-300-seconds/) | An MCP tool call fails at 300 seconds with `fetch failed`, or hangs and times out although the server finished | How MCP tool calls longer than 5 minutes end over Streamable HTTP, by SDK version and response mode |
 
+## Matrix: the same script across OS × runtime × package versions
+
+`matrix/` holds cases that GitHub runners execute in every combination, with the table committed next to the script.
+It is not limited to bugs: a case can measure (speed, size) or repeat one check for many inputs. How to ask for one,
+the input format and the review rules are in [MATRIX.md](MATRIX.md).
+
 ## How the numbers were produced
 
 - Every case was run three times; a case is listed only when the three runs gave identical numbers.

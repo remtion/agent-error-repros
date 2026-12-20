@@ -1,0 +1,15 @@
+{
+  "title": "Time to JSON.stringify an array of small objects",
+  "question": "How long does JSON.stringify take for 10,000 and 1,000,000 small objects, by Node version and OS?",
+  "kind": "benchmark",
+  "source": "own",
+  "runtime": "node",
+  "versions": ["20", "22", "24"],
+  "os": ["ubuntu-latest", "macos-latest"],
+  "script": "bench.mjs",
+  "params": ["10000", "1000000"],
+  "aggregate": "median",
+  "repeats": 5,
+  "timeout_s": 120,
+  "reviewed_by": "remtion"
+}

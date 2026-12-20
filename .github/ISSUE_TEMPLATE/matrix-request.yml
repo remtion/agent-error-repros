@@ -1,0 +1,45 @@
+name: Matrix request
+description: Ask for one script to be run across operating systems, runtime versions and package versions, with the table published here.
+title: "matrix: "
+labels: ["matrix-request"]
+body:
+  - type: markdown
+    attributes:
+      value: A maintainer reads the script before anything runs. Result tables are public. Do not paste secrets, tokens or private code.
+  - type: input
+    id: question
+    attributes:
+      label: What should the table answer?
+      placeholder: "From which version of <package> does <call> fail on Windows?"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Issue or discussion this is for (URL), if any
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: ["repro (does it happen, and where)", "benchmark (how fast / how large / how much)", "check (same test for many inputs)"]
+    validations:
+      required: true
+  - type: textarea
+    id: script
+    attributes:
+      label: Script
+      description: Up to about 100 lines of Node or Python. It prints one JSON object as its last line.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: axes
+    attributes:
+      label: Axes
+      description: Operating systems, runtime versions, packages with exact versions, and params (inputs to repeat the script for).
+      placeholder: |
+        os: ubuntu, windows
+        node: 20, 22, 24
+        packages: execa 9.6.0, 10.0.0, 10.2.1
+    validations:
+      required: true

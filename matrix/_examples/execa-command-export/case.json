@@ -1,0 +1,25 @@
+{
+  "title": "execaCommand is gone in execa 10",
+  "question": "In which execa versions can execaCommand still be imported?",
+  "source": "own",
+  "runtime": "node",
+  "versions": [
+    "22",
+    "24"
+  ],
+  "os": [
+    "ubuntu-latest",
+    "windows-latest"
+  ],
+  "script": "repro.mjs",
+  "packages": {
+    "execa": [
+      "9.6.0",
+      "10.0.0",
+      "10.2.1"
+    ]
+  },
+  "timeout_s": 60,
+  "reviewed_by": "remtion",
+  "kind": "repro"
+}
