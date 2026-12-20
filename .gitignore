@@ -1,0 +1,4 @@
+node_modules/
+py/
+package-lock.json
+mcp-sdk-behaviours-by-version/package.json

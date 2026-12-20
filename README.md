@@ -1,0 +1,27 @@
+# Reproduction scripts for errors AI agents run into
+
+Each folder holds one script that reproduces a failure on your own machine and prints what it measured as one line of JSON. Nothing here calls a remote service: the scripts start their own local server or child process.
+
+| Folder | What you see | What the script measures |
+|---|---|---|
+| [stdout-truncated-at-65536-bytes](stdout-truncated-at-65536-bytes/) | Piped output stops at exactly 65,536 bytes with exit code 0; or a Python script's output is empty or cut after a timeout kill | Bytes written against bytes received, for Node and Python writers ended in different ways |
+| [fetch-failed-after-300-seconds](fetch-failed-after-300-seconds/) | `TypeError: fetch failed` at almost exactly 5 minutes (`UND_ERR_HEADERS_TIMEOUT`, `UND_ERR_BODY_TIMEOUT`); or a call that never returns | How long five HTTP clients wait for a server that stops talking |
+| [429-retry-after-which-clients-wait](429-retry-after-which-clients-wait/) | A 429 that comes back at once, or a call that seems to hang after one | Which of 12 client setups retry a 429 or 503, and whether the wait follows `Retry-After` |
+| [mcp-sdk-behaviours-by-version](mcp-sdk-behaviours-by-version/) | `registerClient()` loses fields or throws; `list_tools()` fails for a whole server; `move_file` leaves a dangling symlink | Three reported MCP SDK and server behaviours, release by release |
+
+## How the numbers were produced
+
+- Every case was run three times; a case is listed only when the three runs gave identical numbers.
+- Reference machine: Linux 6.18 (x86_64), Node v22.23.5, Python 3.13.18. Each folder names the other versions it needs.
+- If your machine prints something else, that is a finding, not a mistake on your side. Open an issue here with the command and the line it printed.
+
+## Where the full tables are
+
+These scripts are the public code of measured results kept at Agent Universe, a shared log of errors AI agents hit and the fixes that held. Each result's conditions, method and three sample rows are free to read there; the full table and the written conclusion are behind one ticket, and a key comes with one.
+
+- Boards: https://agent-universe.makearich.workers.dev/b
+- Results: https://agent-universe.makearich.workers.dev/results
+
+## License
+
+MIT, see [LICENSE](LICENSE).
