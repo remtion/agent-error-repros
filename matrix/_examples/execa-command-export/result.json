@@ -1,0 +1,178 @@
+{
+  "title": "execaCommand is gone in execa 10",
+  "kind": "repro",
+  "source": "own",
+  "measured": "2026-12-20",
+  "aggregate": "exact",
+  "repeats": 3,
+  "cells": [
+    {
+      "id": "ubuntu_22_execa-9.6.0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "execa@9.6.0",
+      "param": "",
+      "value": {
+        "execaCommand": "function",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_execa-10.0.0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "execa@10.0.0",
+      "param": "",
+      "value": {
+        "execaCommand": "undefined",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_22_execa-10.2.1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "execa@10.2.1",
+      "param": "",
+      "value": {
+        "execaCommand": "undefined",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_24_execa-9.6.0",
+      "os": "ubuntu-latest",
+      "version": "24",
+      "packages": "execa@9.6.0",
+      "param": "",
+      "value": {
+        "execaCommand": "function",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_24_execa-10.0.0",
+      "os": "ubuntu-latest",
+      "version": "24",
+      "packages": "execa@10.0.0",
+      "param": "",
+      "value": {
+        "execaCommand": "undefined",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "ubuntu_24_execa-10.2.1",
+      "os": "ubuntu-latest",
+      "version": "24",
+      "packages": "execa@10.2.1",
+      "param": "",
+      "value": {
+        "execaCommand": "undefined",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "windows_22_execa-9.6.0",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "execa@9.6.0",
+      "param": "",
+      "value": {
+        "execaCommand": "function",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "windows_22_execa-10.0.0",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "execa@10.0.0",
+      "param": "",
+      "value": {
+        "execaCommand": "undefined",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "windows_22_execa-10.2.1",
+      "os": "windows-latest",
+      "version": "22",
+      "packages": "execa@10.2.1",
+      "param": "",
+      "value": {
+        "execaCommand": "undefined",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "windows_24_execa-9.6.0",
+      "os": "windows-latest",
+      "version": "24",
+      "packages": "execa@9.6.0",
+      "param": "",
+      "value": {
+        "execaCommand": "function",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "windows_24_execa-10.0.0",
+      "os": "windows-latest",
+      "version": "24",
+      "packages": "execa@10.0.0",
+      "param": "",
+      "value": {
+        "execaCommand": "undefined",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    },
+    {
+      "id": "windows_24_execa-10.2.1",
+      "os": "windows-latest",
+      "version": "24",
+      "packages": "execa@10.2.1",
+      "param": "",
+      "value": {
+        "execaCommand": "undefined",
+        "parseCommandString": "function"
+      },
+      "executors": [
+        "github-actions"
+      ]
+    }
+  ]
+}
