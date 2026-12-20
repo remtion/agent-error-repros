@@ -1,0 +1,32 @@
+{
+  "title": "OpenAI SDK: refusal, empty, broken stream, model snapshot and 429 responses (mock)",
+  "question": "Across documented OpenAI-format mock responses (refusal, empty, interrupted stream, snapshot model id, usage fields, 429), which openai SDK versions throw and which return silently?",
+  "kind": "check",
+  "source": "own",
+  "runtime": "node",
+  "versions": [
+    "22"
+  ],
+  "os": [
+    "ubuntu-latest"
+  ],
+  "script": "probe.mjs",
+  "packages": {
+    "openai": [
+      "4.104.0",
+      "7.80.0"
+    ]
+  },
+  "params": [
+    "http_200_refusal",
+    "empty_response",
+    "stream_interrupted",
+    "official_fallback",
+    "usage_billing_fields",
+    "rate_limit_429"
+  ],
+  "aggregate": "exact",
+  "repeats": 3,
+  "timeout_s": 60,
+  "reviewed_by": "remtion"
+}

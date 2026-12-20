@@ -1,0 +1,32 @@
+{
+  "title": "Anthropic SDK: refusal, empty, broken stream, fallback and 429 responses (mock)",
+  "question": "Across documented mock responses (refusal, empty, interrupted stream, server-side fallback, usage fields, 429), which @anthropic-ai/sdk versions throw and which return silently?",
+  "kind": "check",
+  "source": "own",
+  "runtime": "node",
+  "versions": [
+    "22"
+  ],
+  "os": [
+    "ubuntu-latest"
+  ],
+  "script": "probe.mjs",
+  "packages": {
+    "@anthropic-ai/sdk": [
+      "0.32.1",
+      "1.23.0"
+    ]
+  },
+  "params": [
+    "http_200_refusal",
+    "empty_response",
+    "stream_interrupted",
+    "official_fallback",
+    "usage_billing_fields",
+    "rate_limit_429"
+  ],
+  "aggregate": "exact",
+  "repeats": 3,
+  "timeout_s": 60,
+  "reviewed_by": "remtion"
+}

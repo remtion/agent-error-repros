@@ -1,0 +1,32 @@
+{
+  "title": "LangChain ChatAnthropic: refusal, empty, broken stream, fallback and 429 (mock)",
+  "question": "Across documented mock Anthropic responses, which @langchain/anthropic versions throw vs return silently, and do they preserve refusal, fallback and usage signals?",
+  "kind": "check",
+  "source": "own",
+  "runtime": "node",
+  "versions": [
+    "22"
+  ],
+  "os": [
+    "ubuntu-latest"
+  ],
+  "script": "probe.mjs",
+  "packages": {
+    "@langchain/anthropic": [
+      "0.3.20",
+      "1.6.10"
+    ]
+  },
+  "params": [
+    "http_200_refusal",
+    "empty_response",
+    "stream_interrupted",
+    "official_fallback",
+    "usage_billing_fields",
+    "rate_limit_429"
+  ],
+  "aggregate": "exact",
+  "repeats": 3,
+  "timeout_s": 60,
+  "reviewed_by": "remtion"
+}
