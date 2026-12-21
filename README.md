@@ -10,6 +10,13 @@ Each folder holds one script that reproduces a failure on your own machine and p
 | [mcp-sdk-behaviours-by-version](mcp-sdk-behaviours-by-version/) | `registerClient()` loses fields or throws; `list_tools()` fails for a whole server; `move_file` leaves a dangling symlink | Three reported MCP SDK and server behaviours, release by release |
 | [mcp-long-tool-call-300-seconds](mcp-long-tool-call-300-seconds/) | An MCP tool call fails at 300 seconds with `fetch failed`, or hangs and times out although the server finished | How MCP tool calls longer than 5 minutes end over Streamable HTTP, by SDK version and response mode |
 
+## Measured tables (web pages)
+
+- [How much context do MCP servers use before the first tool call?](https://remtion.github.io/agent-error-repros/mcp-server-context-cost.html) — 12 servers × 3 operating systems
+- [Which AI SDKs raise an error when the model refuses?](https://remtion.github.io/agent-error-repros/sdk-refusal-compatibility.html) — 12 SDK versions, mock-response check
+
+The pages are generated from the `result.json` files by `node scripts/pages.mjs`.
+
 ## Matrix: the same script across OS × runtime × package versions
 
 `matrix/` holds cases that GitHub runners execute in every combination, with the table committed next to the script.

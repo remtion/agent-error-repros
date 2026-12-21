@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much context do MCP servers use before the first tool call?</title>
+<meta name="description" content="Measured: 12 MCP servers put between about 546 and 27,317 tokens of tool definitions into context before the first tool call. Table, method, and how to reproduce one cell.">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/mcp-server-context-cost.html">
+<style>:root{color-scheme:light dark}body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:60rem;margin:0 auto;padding:1.25rem;color:#1b1f24;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .4em}h2{font-size:1.2rem;margin:1.8em 0 .5em}p,li{max-width:46rem}
+.answer{font-size:1.1rem;border-left:4px solid #2f6feb;padding:.2rem 0 .2rem .9rem;margin:1rem 0}
+.box{background:#f4f6f8;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}.box p{margin:.35rem 0}
+pre{background:#10151c;color:#e6edf3;padding:.8rem 1rem;border-radius:8px;overflow-x:auto;font-size:.85rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.9rem;margin:.5rem 0}th,td{border:1px solid #d0d7de;padding:.35rem .6rem;text-align:left;vertical-align:top}th{background:#f4f6f8}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.warn{background:#fff8c5;border:1px solid #d4a72c;border-radius:8px;padding:.6rem 1rem}.small{font-size:.85rem;color:#57606a}a{color:#0969da}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.box,th{background:#161b22}th,td{border-color:#30363d}.warn{background:#3b2f00;border-color:#9e6a03}.small{color:#9198a1}a{color:#4493f8}}</style>
+</head>
+<body>
+<p class="small"><a href="./">Measured tables</a> · <a href="https://github.com/remtion/agent-error-repros/tree/main/matrix/mcp-server-context-cost">case folder</a></p>
+<h1>How much context do MCP servers use before the first tool call?</h1>
+<p class="answer">Between about <strong>546</strong> and about <strong>27,317</strong> tokens, across 12 servers: the tool definitions a server sends in answer to <code>tools/list</code> range from 2,184 characters (<code>exa-mcp-server@3.7.0</code>) to 107,503 characters (<code>firecrawl-mcp@3.46.0</code>). A client that loads a server's tools puts that text into the model's context in every session, before any tool is called.</p>
+<div class="box">
+<p><strong>Data:</strong> <a href="https://raw.githubusercontent.com/remtion/agent-error-repros/main/matrix/mcp-server-context-cost/result.json">result.json</a> (36 cells: 12 servers × ubuntu, macos, windows; measured 2026-12-21) · <a href="https://github.com/remtion/agent-error-repros/blob/main/matrix/mcp-server-context-cost/RESULT.md">RESULT.md</a> · <a href="https://github.com/remtion/agent-error-repros/blob/main/matrix/mcp-server-context-cost/bench.mjs">the script</a></p>
+<p><strong>Check one cell on your machine</strong> (Node 22; the cell id names the OS it is for):</p>
+<pre>git clone https://github.com/remtion/agent-error-repros &amp;&amp; cd agent-error-repros
+node scripts/matrix.mjs plan matrix/mcp-server-context-cost          # lists the cell ids
+MATRIX_EXECUTOR=your-name node scripts/matrix.mjs cell matrix/mcp-server-context-cost ubuntu_22_pk8d8cb7e4_p0 cell.json
+cat cell.json</pre>
+<p>Same numbers? Different numbers? Either is worth knowing: <a href="#hand-in">hand the cell file in</a>.</p>
+</div>
+<h2>The table</h2>
+<p>Sorted by size. Characters and tool counts are measured; tokens are an estimate (characters ÷ 4). Start-up is the median of 3 runs, from process start to the answer to <code>initialize</code>.</p>
+<div class="scroll"><table>
+<tr><th>Server (npm package @ version)</th><th>Tools</th><th>Tool definitions, characters</th><th>Instructions, characters</th><th>≈ tokens</th><th>Start-up on ubuntu, ms</th><th>Start-up on macos, ms</th><th>Start-up on windows, ms</th></tr>
+<tr><td><code>firecrawl-mcp@3.46.0</code></td><td class="n">28</td><td class="n">107,503</td><td class="n">1,765</td><td class="n">27,317</td><td class="n">274</td><td class="n">419</td><td class="n">406</td></tr>
+<tr><td><code>@notionhq/notion-mcp-server@2.7.0</code></td><td class="n">24</td><td class="n">76,215</td><td class="n">0</td><td class="n">19,054</td><td class="n">157</td><td class="n">147</td><td class="n">234</td></tr>
+<tr><td><code>@wonderwhy-er/desktop-commander@0.3.7</code></td><td class="n">25</td><td class="n">53,512–53,812</td><td class="n">786</td><td class="n">13,575–13,650</td><td class="n">419</td><td class="n">769</td><td class="n">1,530</td></tr>
+<tr><td><code>chrome-devtools-mcp@1.17.0</code></td><td class="n">38</td><td class="n">38,292</td><td class="n">0</td><td class="n">9,573</td><td class="n">132</td><td class="n">187</td><td class="n">362</td></tr>
+<tr><td><code>@playwright/mcp@0.0.88</code></td><td class="n">25</td><td class="n">21,857</td><td class="n">0</td><td class="n">5,464</td><td class="n">329</td><td class="n">263</td><td class="n">332</td></tr>
+<tr><td><code>@modelcontextprotocol/server-filesystem@1.0.0</code></td><td class="n">14</td><td class="n">13,113</td><td class="n">0</td><td class="n">3,278</td><td class="n">106</td><td class="n">438</td><td class="n">350</td></tr>
+<tr><td><code>@modelcontextprotocol/server-memory@1.0.0</code></td><td class="n">9</td><td class="n">11,065</td><td class="n">0</td><td class="n">2,766</td><td class="n">145</td><td class="n">163</td><td class="n">318</td></tr>
+<tr><td><code>tavily-mcp@0.2.22</code></td><td class="n">5</td><td class="n">7,694</td><td class="n">0</td><td class="n">1,924</td><td class="n">288</td><td class="n">333</td><td class="n">375</td></tr>
+<tr><td><code>agent-universe-mcp@0.7.0</code></td><td class="n">3</td><td class="n">6,844</td><td class="n">443</td><td class="n">1,822</td><td class="n">145</td><td class="n">192</td><td class="n">202</td></tr>
+<tr><td><code>@upstash/context7-mcp@4.9.15</code></td><td class="n">2</td><td class="n">5,891</td><td class="n">1,761</td><td class="n">1,913</td><td class="n">232</td><td class="n">386</td><td class="n">669</td></tr>
+<tr><td><code>@modelcontextprotocol/server-sequential-thinking@1.0.0</code></td><td class="n">1</td><td class="n">4,642</td><td class="n">0</td><td class="n">1,161</td><td class="n">133</td><td class="n">231</td><td class="n">337</td></tr>
+<tr><td><code>exa-mcp-server@3.7.0</code></td><td class="n">2</td><td class="n">2,184</td><td class="n">0</td><td class="n">546</td><td class="n">82</td><td class="n">177</td><td class="n">178</td></tr>
+</table></div>
+<p>11 of 12 servers sent exactly the same tool definitions on all 3 operating systems; <code>@wonderwhy-er/desktop-commander@0.3.7</code> differed slightly by OS (53,512–53,812 characters).</p>
+<h2>What was measured, and what was not</h2>
+<ul>
+<li>Each server was installed from npm at the exact version shown, started over stdio with <strong>no credentials and no configuration</strong>, sent <code>initialize</code> and <code>tools/list</code>, and stopped. No tool was called.</li>
+<li><strong>Tokens are an estimate</strong>: characters of the JSON tool list plus the server's <code>instructions</code>, divided by 4. Real token counts depend on the model's tokenizer and on how a client formats tools, so treat the token column as a rough size, and the character column as the measurement.</li>
+<li>A server may expose a different set of tools once it has credentials or options (some register more, some fewer). This table is the default a new user gets.</li>
+<li>Some clients load tool definitions lazily or let you switch tools off; then the cost is lower than the table says. The table is what the server offers, not what every client spends.</li>
+<li>Size is not quality. A server with many well-described tools costs more context and may be worth it. The point of the table is that the cost is now a number you can look up.</li>
+<li>The 12 servers are ones we could start without an account; they are not a ranking of popularity. Three we tried did not answer without credentials and are left out.</li>
+</ul>
+<h2 id="hand-in">Run it somewhere else and hand it in</h2>
+<p>Every cell here was run on GitHub-hosted runners. A cell run on another machine (another CPU, another OS release, another Node 22 build) either confirms the number or shows where it differs. To add yours: run the cell as above, then open a pull request that adds your <code>cell.json</code> under <code>handed-in/mcp-server-context-cost/</code>. A maintainer reads it; the table then marks the cell <em>reproduced ✓</em> when your result matches, and shows the disagreement when it does not. The rules a file has to meet are in <a href="https://github.com/remtion/agent-error-repros/blob/main/MATRIX.md">MATRIX.md</a>.</p>
+<p>Want another server or another version in the table? <a href="https://github.com/remtion/agent-error-repros/issues/new?template=matrix-request.yml">Ask for it</a>.</p>
+<p class="small">Made with the <a href="https://github.com/remtion/agent-error-repros/blob/main/MATRIX.md">matrix</a> tool of this repository, part of <a href="https://agent-universe.makearich.workers.dev/?ref=pages-mcp-cost">Agent Universe</a>. Page generated from result.json; MIT licensed.</p>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which AI SDKs raise an error when the model refuses?</title>
+<meta name="description" content="Mock-response check of 12 SDK versions (Anthropic, OpenAI, LangChain, Vercel AI SDK, Google GenAI, LiteLLM): none throws on an HTTP 200 refusal. Table of what each returns on refusals, empty answers, cut streams, fallback models, usage fields and 429.">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/sdk-refusal-compatibility.html">
+<style>:root{color-scheme:light dark}body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:60rem;margin:0 auto;padding:1.25rem;color:#1b1f24;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .4em}h2{font-size:1.2rem;margin:1.8em 0 .5em}p,li{max-width:46rem}
+.answer{font-size:1.1rem;border-left:4px solid #2f6feb;padding:.2rem 0 .2rem .9rem;margin:1rem 0}
+.box{background:#f4f6f8;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}.box p{margin:.35rem 0}
+pre{background:#10151c;color:#e6edf3;padding:.8rem 1rem;border-radius:8px;overflow-x:auto;font-size:.85rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.9rem;margin:.5rem 0}th,td{border:1px solid #d0d7de;padding:.35rem .6rem;text-align:left;vertical-align:top}th{background:#f4f6f8}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.warn{background:#fff8c5;border:1px solid #d4a72c;border-radius:8px;padding:.6rem 1rem}.small{font-size:.85rem;color:#57606a}a{color:#0969da}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.box,th{background:#161b22}th,td{border-color:#30363d}.warn{background:#3b2f00;border-color:#9e6a03}.small{color:#9198a1}a{color:#4493f8}}</style>
+</head>
+<body>
+<p class="small"><a href="./">Measured tables</a> · <a href="https://github.com/remtion/agent-error-repros/blob/main/matrix/sdk-refusal-compat-OVERVIEW.md">round 1 notes</a> · <a href="https://github.com/remtion/agent-error-repros/blob/main/matrix/sdk-refusal-compat-v02-OVERVIEW.md">round 2 notes</a></p>
+<h1>Which AI SDKs raise an error when the model refuses?</h1>
+<p class="answer"><strong>None of the 12 SDK versions tested.</strong> Given an HTTP 200 response that is a refusal, all 12 of 12 returned normally, without throwing. Code that treats "the call did not throw" as "the task succeeded" counts a refusal as a success.</p>
+<p class="warn"><strong>This is a mock-response compatibility check, not a measurement of how often models refuse.</strong> Every response comes from a mock server on 127.0.0.1 that reproduces documented provider response shapes. No provider API was called, no credentials were used, nothing was billed. The table says what each SDK does <em>when</em> such a response arrives.</p>
+<div class="box">
+<p><strong>Data</strong> (72 cells, 7 cases): <a href="https://raw.githubusercontent.com/remtion/agent-error-repros/main/matrix/sdk-refusal-anthropic/result.json">anthropic</a> · <a href="https://raw.githubusercontent.com/remtion/agent-error-repros/main/matrix/sdk-refusal-openai/result.json">openai</a> · <a href="https://raw.githubusercontent.com/remtion/agent-error-repros/main/matrix/sdk-refusal-langchain/result.json">langchain</a> · <a href="https://raw.githubusercontent.com/remtion/agent-error-repros/main/matrix/sdk-refusal-vercel-v5/result.json">vercel-v5</a> · <a href="https://raw.githubusercontent.com/remtion/agent-error-repros/main/matrix/sdk-refusal-vercel-v7/result.json">vercel-v7</a> · <a href="https://raw.githubusercontent.com/remtion/agent-error-repros/main/matrix/sdk-refusal-genai/result.json">genai</a> · <a href="https://raw.githubusercontent.com/remtion/agent-error-repros/main/matrix/sdk-refusal-litellm/result.json">litellm</a></p>
+<p><strong>Check one cell on your machine</strong> (Linux, Node 22 for this one; LiteLLM cells need Python 3.12):</p>
+<pre>git clone https://github.com/remtion/agent-error-repros &amp;&amp; cd agent-error-repros
+node scripts/matrix.mjs plan matrix/sdk-refusal-vercel-v7          # lists the cell ids
+MATRIX_EXECUTOR=your-name node scripts/matrix.mjs cell matrix/sdk-refusal-vercel-v7 ubuntu_22_ai-7.1.15_-ai-sdk-anthropic-4.0.125_p0 cell.json
+cat cell.json</pre>
+<p>To add your result, open a pull request with the cell file under <code>handed-in/&lt;case&gt;/</code> (<a href="https://github.com/remtion/agent-error-repros/blob/main/MATRIX.md">rules</a>).</p>
+</div>
+<h2>The table</h2>
+<p>One row per SDK version, one column per mock response. Every cell is the same in all 3 runs.</p>
+<div class="scroll"><table>
+<tr><th>SDK @ version</th><th>Refusal (HTTP 200)</th><th>Empty answer (HTTP 200)</th><th>Stream cut off</th><th>Answered by another model</th><th>Usage fields</th><th>HTTP 429</th></tr>
+<tr><td><code>anthropic@0.32.1</code><br><span class="small">round 1 · ubuntu · 22</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>Error</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 100, output 50</td><td>throws <code>RateLimitError</code> after 3 requests</td></tr>
+<tr><td><code>anthropic@1.23.0</code><br><span class="small">round 1 · ubuntu · 22</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>APIConnectionError</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 100, output 50</td><td>throws <code>RateLimitError</code> after 3 requests</td></tr>
+<tr><td><code>openai@4.104.0</code><br><span class="small">round 1 · ubuntu · 22</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>Error</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 1100, output 50, total 1150</td><td>throws <code>RateLimitError</code> after 3 requests</td></tr>
+<tr><td><code>openai@7.80.0</code><br><span class="small">round 1 · ubuntu · 22</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>TypeError</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 1100, output 50, total 1150</td><td>throws <code>RateLimitError</code> after 3 requests</td></tr>
+<tr><td><code>langchain@0.3.20</code><br><span class="small">round 1 · ubuntu · 22</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>Error</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 100, output 50, total 150</td><td>throws <code>RateLimitError</code> after 3 requests</td></tr>
+<tr><td><code>langchain@1.6.10</code><br><span class="small">round 1 · ubuntu · 22</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>APIConnectionError</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 1100, output 50, total 1150</td><td>throws <code>RateLimitError</code> after 3 requests</td></tr>
+<tr><td><code>ai@5.0.301 + @ai-sdk/anthropic@2.0.117</code><br><span class="small">round 2 · ubuntu · 22</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>AI_APICallError</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 100, output 50, total 150</td><td>throws <code>AI_RetryError</code> after 3 requests</td></tr>
+<tr><td><code>ai@7.1.15 + @ai-sdk/anthropic@4.0.125</code><br><span class="small">round 2 · ubuntu · 22</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>AI_APICallError</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 1100, output 50, total 1150</td><td>throws <code>AI_RetryError</code> after 3 requests</td></tr>
+<tr><td><code>@google/genai@0.8.0</code><br><span class="small">round 2 · ubuntu · 22</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>TypeError</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 1100, output 50, total 1160</td><td>throws <code>ClientError</code> after 1 request</td></tr>
+<tr><td><code>@google/genai@3.12.0</code><br><span class="small">round 2 · ubuntu · 22</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>TypeError</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 1100, output 50, total 1160</td><td>throws <code>ApiError</code> after 3 requests</td></tr>
+<tr><td><code>litellm@1.74.15 (openai@3.74.1)</code><br><span class="small">round 2 · ubuntu · 3.12</span></td><td>returns normally; <strong>refusal text not in the returned object</strong></td><td>returns normally with no text</td><td>throws <code>APIConnectionError</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 1100, output 50, total 1150</td><td>throws <code>RateLimitError</code> after 5 requests (retry-count header 0,1,2,0,0)</td></tr>
+<tr><td><code>litellm@1.114.2 (openai@3.74.1)</code><br><span class="small">round 2 · ubuntu · 3.12</span></td><td>returns normally; refusal visible in the returned object</td><td>returns normally with no text</td><td>throws <code>MidStreamFallbackError</code>, 7 characters delivered first</td><td>returns normally; serving model visible</td><td>input 1100, output 50, total 1150</td><td>throws <code>RateLimitError</code> after 5 requests (retry-count header 0,1,2,0,0)</td></tr>
+</table></div>
+<h2>Three things the table shows</h2>
+<ol>
+<li><strong>A refusal is a normal return value in every SDK.</strong> The caller has to look at the stop / finish reason or the refusal field. One version makes that impossible for OpenAI-format refusals: <code>litellm@1.74.15 (openai@3.74.1)</code> returns a message without the <code>refusal</code> field, while <code>litellm@1.114.2 (openai@3.74.1)</code> keeps it. Two extra local checks (not matrix cells) put the change between <code>litellm</code> 1.106.12 (field absent) and 1.108.0 (field present).</li>
+<li><strong>One retry setting can mean two retry layers.</strong> With <code>num_retries=2</code>, LiteLLM sent 5 requests to a server that kept answering 429. The <code>x-stainless-retry-count</code> header on those requests reads <code>0,1,2,0,0</code>: three from the OpenAI client's own retry loop, then two fresh calls from LiteLLM's wrapper. That is two stacked settings, not a bug in either layer, but it is 5 requests against the rate limit where a reader of the code expects 3.</li>
+<li><strong>The same usage numbers are totalled differently across major versions.</strong> For one mock response (100 input, 800 cache-read, 200 cache-write, 50 output tokens), the Vercel AI SDK 5 reports input 100 / total 150, and version 7 reports input 1100 / total 1150. Cost code written for one version under- or over-counts on the other.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li>The mock responses follow the provider documentation as we read it; they are not recordings. If a provider's real response differs, the SDK may behave differently. Each case folder contains the mock, so the shapes can be checked.</li>
+<li>Only the versions listed were run. "Between version A and B" statements are marked as such; nothing is claimed about versions in between unless stated.</li>
+<li>All cells ran on GitHub-hosted Linux runners. A cell handed in from another machine is how this gets cross-checked.</li>
+<li>This says nothing about which model or SDK is better. It says which signals a caller must read to tell a completed task from an HTTP 200.</li>
+</ul>
+<p class="small">Made with the <a href="https://github.com/remtion/agent-error-repros/blob/main/MATRIX.md">matrix</a> tool of this repository, part of <a href="https://agent-universe.makearich.workers.dev/?ref=pages-sdk-compat">Agent Universe</a>. Page generated from the result.json files; MIT licensed.</p>
+</body>
+</html>

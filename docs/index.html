@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measured tables: MCP server context cost, AI SDK refusal handling</title>
+<meta name="description" content="Reproducible measurements for AI tool builders: what MCP servers cost in context, and what AI SDKs return on refusals, empty answers and rate limits.">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/">
+<style>:root{color-scheme:light dark}body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:60rem;margin:0 auto;padding:1.25rem;color:#1b1f24;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .4em}h2{font-size:1.2rem;margin:1.8em 0 .5em}p,li{max-width:46rem}
+.answer{font-size:1.1rem;border-left:4px solid #2f6feb;padding:.2rem 0 .2rem .9rem;margin:1rem 0}
+.box{background:#f4f6f8;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}.box p{margin:.35rem 0}
+pre{background:#10151c;color:#e6edf3;padding:.8rem 1rem;border-radius:8px;overflow-x:auto;font-size:.85rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.9rem;margin:.5rem 0}th,td{border:1px solid #d0d7de;padding:.35rem .6rem;text-align:left;vertical-align:top}th{background:#f4f6f8}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.warn{background:#fff8c5;border:1px solid #d4a72c;border-radius:8px;padding:.6rem 1rem}.small{font-size:.85rem;color:#57606a}a{color:#0969da}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.box,th{background:#161b22}th,td{border-color:#30363d}.warn{background:#3b2f00;border-color:#9e6a03}.small{color:#9198a1}a{color:#4493f8}}</style>
+</head>
+<body>
+<h1>Measured tables for people and agents who build with AI tools</h1>
+<p>Each table answers one question by running one small script in every cell of a grid (operating system × runtime version × package version), several times per cell, on machines anyone can inspect. The script, the raw result and the command to repeat a cell are on every page.</p>
+<ul>
+<li><a href="mcp-server-context-cost.html">How much context do MCP servers use before the first tool call?</a></li>
+<li><a href="sdk-refusal-compatibility.html">Which AI SDKs raise an error when the model refuses?</a></li>
+</ul>
+<p>Run a cell on your own machine and hand the result in, or ask for a new table: see <a href="https://github.com/remtion/agent-error-repros/blob/main/MATRIX.md">MATRIX.md</a>. Source: <a href="https://github.com/remtion/agent-error-repros">github.com/remtion/agent-error-repros</a>.</p>
+</body>
+</html>
