@@ -198,6 +198,186 @@
     ],
     "cell": "ubuntu_22_pk8d8cb7e4_p11",
     "case": "mcp-server-context-cost"
+   },
+   "@modelcontextprotocol/server-pdf": {
+    "version": "2.2.0",
+    "tools": 9,
+    "chars": [
+     15230,
+     15230
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     3808,
+     3808
+    ],
+    "cell": "ubuntu_22_pkf511091a_p0",
+    "case": "mcp-server-context-cost-more"
+   },
+   "@processon/mcp-server-processon-node": {
+    "version": "1.0.10",
+    "tools": 2,
+    "chars": [
+     393,
+     393
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     98,
+     98
+    ],
+    "cell": "ubuntu_22_pkf511091a_p1",
+    "case": "mcp-server-context-cost-more"
+   },
+   "@bytebase/dbhub": {
+    "version": "2.3.0",
+    "tools": 2,
+    "chars": [
+     1471,
+     1471
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     368,
+     368
+    ],
+    "cell": "ubuntu_22_pkf511091a_p2",
+    "case": "mcp-server-context-cost-more"
+   },
+   "@cnbcool/mcp-server": {
+    "version": "0.6.7",
+    "tools": 40,
+    "chars": [
+     22055,
+     22055
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     5514,
+     5514
+    ],
+    "cell": "ubuntu_22_pkf511091a_p3",
+    "case": "mcp-server-context-cost-more"
+   },
+   "mongodb-mcp-server": {
+    "version": "3.6.0",
+    "tools": 31,
+    "chars": [
+     83109,
+     83109
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     20777,
+     20777
+    ],
+    "cell": "ubuntu_22_pkf511091a_p4",
+    "case": "mcp-server-context-cost-more"
+   },
+   "@modelcontextprotocol/server-everything": {
+    "version": "2.5.0",
+    "tools": 16,
+    "chars": [
+     25711,
+     25711
+    ],
+    "instructions_chars": 3780,
+    "tokens": [
+     7373,
+     7373
+    ],
+    "cell": "ubuntu_22_pkf511091a_p5",
+    "case": "mcp-server-context-cost-more"
+   },
+   "next-devtools-mcp": {
+    "version": "0.4.2",
+    "tools": 4,
+    "chars": [
+     6930,
+     6930
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     1733,
+     1733
+    ],
+    "cell": "ubuntu_22_pkf511091a_p6",
+    "case": "mcp-server-context-cost-more"
+   },
+   "@azure-devops/mcp": {
+    "version": "2.11.1",
+    "tools": 44,
+    "chars": [
+     82976,
+     82976
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     20744,
+     20744
+    ],
+    "cell": "ubuntu_22_pkf511091a_p7",
+    "case": "mcp-server-context-cost-more"
+   },
+   "@mastra/mcp-docs-server": {
+    "version": "1.4.3",
+    "tools": 8,
+    "chars": [
+     12786,
+     12786
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     3197,
+     3197
+    ],
+    "cell": "ubuntu_22_pkf511091a_p8",
+    "case": "mcp-server-context-cost-more"
+   },
+   "@softeria/ms-365-mcp-server": {
+    "version": "0.207.1",
+    "tools": 203,
+    "chars": [
+     1047222,
+     1047222
+    ],
+    "instructions_chars": 2024,
+    "tokens": [
+     262312,
+     262312
+    ],
+    "cell": "ubuntu_22_pkf511091a_p9",
+    "case": "mcp-server-context-cost-more"
+   },
+   "@modelcontextprotocol/server-github": {
+    "version": "2025.4.8",
+    "tools": 26,
+    "chars": [
+     15854,
+     15854
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     3964,
+     3964
+    ],
+    "cell": "ubuntu_22_pkf511091a_p10",
+    "case": "mcp-server-context-cost-more"
+   },
+   "@sap-ux/fiori-mcp-server": {
+    "version": "1.18.17",
+    "tools": 9,
+    "chars": [
+     31288,
+     31288
+    ],
+    "instructions_chars": 2773,
+    "tokens": [
+     8515,
+     8515
+    ],
+    "cell": "ubuntu_22_pkf511091a_p11",
+    "case": "mcp-server-context-cost-more"
    }
   }
  },

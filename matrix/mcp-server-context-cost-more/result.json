@@ -1,0 +1,284 @@
+{
+  "schema": "matrix-result/3",
+  "case_sha256": "3444ee773beca29c21dc3edc6599ff73047a4aa1d5fb33c2b4fd1ed6882eec0d",
+  "ignored": {
+    "stale_inputs": 0,
+    "wrong_environment": 0,
+    "malformed": 0,
+    "duplicate": 0,
+    "conflicting": 0
+  },
+  "title": "What an MCP server costs before its first tool call — more servers (Linux only)",
+  "kind": "benchmark",
+  "source": "own",
+  "measured": "2026-12-21",
+  "aggregate": "median",
+  "repeats": 3,
+  "summary": null,
+  "cells": [
+    {
+      "id": "ubuntu_22_pkf511091a_p0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "@modelcontextprotocol/server-pdf --stdio",
+      "value": {
+        "package": "@modelcontextprotocol/server-pdf@2.2.0",
+        "answered": true,
+        "ready_ms": 198,
+        "ready_ms_range": "195–248",
+        "tools": 9,
+        "tool_definition_chars": 15230,
+        "instructions_chars": 0,
+        "approx_tokens": 3808
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "@processon/mcp-server-processon-node",
+      "value": {
+        "package": "@processon/mcp-server-processon-node@1.0.10",
+        "answered": true,
+        "ready_ms": 293,
+        "ready_ms_range": "274–294",
+        "tools": 2,
+        "tool_definition_chars": 393,
+        "instructions_chars": 0,
+        "approx_tokens": 98
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p2",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "@bytebase/dbhub --demo",
+      "value": {
+        "package": "@bytebase/dbhub@2.3.0",
+        "answered": true,
+        "ready_ms": 704,
+        "ready_ms_range": "702–745",
+        "tools": 2,
+        "tool_definition_chars": 1471,
+        "instructions_chars": 0,
+        "approx_tokens": 368
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p3",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "@cnbcool/mcp-server",
+      "value": {
+        "package": "@cnbcool/mcp-server@0.6.7",
+        "answered": true,
+        "ready_ms": 155,
+        "ready_ms_range": "150–157",
+        "tools": 40,
+        "tool_definition_chars": 22055,
+        "instructions_chars": 0,
+        "approx_tokens": 5514
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p4",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "mongodb-mcp-server",
+      "value": {
+        "package": "mongodb-mcp-server@3.6.0",
+        "answered": true,
+        "ready_ms": 882,
+        "ready_ms_range": "877–899",
+        "tools": 31,
+        "tool_definition_chars": 83109,
+        "instructions_chars": 0,
+        "approx_tokens": 20777
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p5",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "@modelcontextprotocol/server-everything",
+      "value": {
+        "package": "@modelcontextprotocol/server-everything@2.5.0",
+        "answered": true,
+        "ready_ms": 168,
+        "ready_ms_range": "166–171",
+        "tools": 16,
+        "tool_definition_chars": 25711,
+        "instructions_chars": 3780,
+        "approx_tokens": 7373
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p6",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "next-devtools-mcp",
+      "value": {
+        "package": "next-devtools-mcp@0.4.2",
+        "answered": true,
+        "ready_ms": 169,
+        "ready_ms_range": "166–176",
+        "tools": 4,
+        "tool_definition_chars": 6930,
+        "instructions_chars": 0,
+        "approx_tokens": 1733
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p7",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "@azure-devops/mcp example-org",
+      "value": {
+        "package": "@azure-devops/mcp@2.11.1",
+        "answered": true,
+        "ready_ms": 415,
+        "ready_ms_range": "395–831",
+        "tools": 44,
+        "tool_definition_chars": 82976,
+        "instructions_chars": 0,
+        "approx_tokens": 20744
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p8",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "@mastra/mcp-docs-server",
+      "value": {
+        "package": "@mastra/mcp-docs-server@1.4.3",
+        "answered": true,
+        "ready_ms": 513,
+        "ready_ms_range": "512–518",
+        "tools": 8,
+        "tool_definition_chars": 12786,
+        "instructions_chars": 0,
+        "approx_tokens": 3197
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p9",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "@softeria/ms-365-mcp-server",
+      "value": {
+        "package": "@softeria/ms-365-mcp-server@0.207.1",
+        "answered": true,
+        "ready_ms": 885,
+        "ready_ms_range": "876–945",
+        "tools": 203,
+        "tool_definition_chars": 1047222,
+        "instructions_chars": 2024,
+        "approx_tokens": 262312
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p10",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "@modelcontextprotocol/server-github",
+      "value": {
+        "package": "@modelcontextprotocol/server-github@2025.4.8",
+        "answered": true,
+        "ready_ms": 98,
+        "ready_ms_range": "98–102",
+        "tools": 26,
+        "tool_definition_chars": 15854,
+        "instructions_chars": 0,
+        "approx_tokens": 3964
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pkf511091a_p11",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@modelcontextprotocol/server-pdf@2.2.0,@processon/mcp-server-processon-node@1.0.10,@bytebase/dbhub@2.3.0,@cnbcool/mcp-server@0.6.7,mongodb-mcp-server@3.6.0,@modelcontextprotocol/server-everything@2.5.0,next-devtools-mcp@0.4.2,@azure-devops/mcp@2.11.1,@mastra/mcp-docs-server@1.4.3,@softeria/ms-365-mcp-server@0.207.1,@modelcontextprotocol/server-github@2025.4.8,@sap-ux/fiori-mcp-server@1.18.17",
+      "param": "@sap-ux/fiori-mcp-server",
+      "value": {
+        "package": "@sap-ux/fiori-mcp-server@1.18.17",
+        "answered": true,
+        "ready_ms": 1274,
+        "ready_ms_range": "1267–1284",
+        "tools": 9,
+        "tool_definition_chars": 31288,
+        "instructions_chars": 2773,
+        "approx_tokens": 8515
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    }
+  ]
+}
