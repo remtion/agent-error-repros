@@ -17,6 +17,25 @@ Each folder holds one script that reproduces a failure on your own machine and p
 
 The pages are generated from the `result.json` files by `node scripts/pages.mjs`.
 
+The same facts for programs: [`docs/stack-check.json`](https://remtion.github.io/agent-error-repros/stack-check.json), written by `node scripts/stack-data.mjs`. It maps an MCP server name to its measured size and an SDK name and version to what was measured about it. The script refuses to write a sentence the results no longer support.
+
+### Filling the table: what gets measured next
+
+`POST /check-stack` answers `UNMEASURED` for anything that is not in a table, with three next actions: find an existing
+request, open one, or measure it locally. That makes the request list the queue:
+
+1. **Order.** Open issues labelled `matrix-request`, most thumbs-up first. One issue per server or SDK version; a second
+   person who needs it adds a thumbs-up instead of a new issue.
+2. **Add servers in batches.** `node scripts/add-mcp-server.mjs <npm-package>[@version] ...` pins each server to an exact
+   version and puts it into `matrix/mcp-server-context-cost-more` (Linux only: 11 of the first 12 servers sent the same
+   tool list on all three operating systems). Review the diff, commit, run the matrix workflow with that case. Every cell
+   installs all packages of the case, so keep a batch to about 15 servers and start a new batch case after that.
+3. **Add SDK versions** by adding the version to the `packages` list of the SDK's case and running that case; each
+   version is 6 cells.
+4. `docs/stack-check.json` picks up every `matrix/mcp-server-context-cost*` case when the workflow commits its result.
+
+A result handed in from another machine (`handed-in/<case>/`, see MATRIX.md) counts the same way.
+
 ## Matrix: the same script across OS × runtime × package versions
 
 `matrix/` holds cases that GitHub runners execute in every combination, with the table committed next to the script.

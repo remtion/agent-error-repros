@@ -1,0 +1,972 @@
+{
+ "schema": "stack-check/1",
+ "repository": "https://github.com/remtion/agent-error-repros",
+ "actions": {
+  "find_existing_request": "https://github.com/remtion/agent-error-repros/issues?q=is%3Aissue+{name}",
+  "request_measurement": "https://github.com/remtion/agent-error-repros/issues/new?template=matrix-request.yml&title=matrix%3A+measure+{name}%40{version}",
+  "hand_in": "https://github.com/remtion/agent-error-repros/blob/main/MATRIX.md"
+ },
+ "mcp": {
+  "page": "https://remtion.github.io/agent-error-repros/mcp-server-context-cost.html",
+  "case": "mcp-server-context-cost",
+  "measured": "2026-12-21",
+  "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/mcp-server-context-cost <cell id> cell.json",
+  "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && npm init -y >/dev/null && npm i {package}@{version} && MATRIX_PARAM=\"{package}\" node ../agent-error-repros/matrix/mcp-server-context-cost/bench.mjs",
+  "limits": [
+   "Tokens are an estimate: characters of the tools/list answer plus the server instructions, divided by 4. The character counts are the measurement.",
+   "Measured with no credentials and no configuration; a configured server may expose a different tool list.",
+   "A client that loads tools lazily or with some tools switched off spends less than this.",
+   "Measured at the version shown; another version of the same server may differ."
+  ],
+  "servers": {
+   "@modelcontextprotocol/server-filesystem": {
+    "version": "1.0.0",
+    "tools": 14,
+    "chars": [
+     13113,
+     13113
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     3278,
+     3278
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p0",
+    "case": "mcp-server-context-cost"
+   },
+   "@modelcontextprotocol/server-memory": {
+    "version": "1.0.0",
+    "tools": 9,
+    "chars": [
+     11065,
+     11065
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     2766,
+     2766
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p1",
+    "case": "mcp-server-context-cost"
+   },
+   "@modelcontextprotocol/server-sequential-thinking": {
+    "version": "1.0.0",
+    "tools": 1,
+    "chars": [
+     4642,
+     4642
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     1161,
+     1161
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p2",
+    "case": "mcp-server-context-cost"
+   },
+   "@upstash/context7-mcp": {
+    "version": "4.9.15",
+    "tools": 2,
+    "chars": [
+     5891,
+     5891
+    ],
+    "instructions_chars": 1761,
+    "tokens": [
+     1913,
+     1913
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p3",
+    "case": "mcp-server-context-cost"
+   },
+   "@playwright/mcp": {
+    "version": "0.0.88",
+    "tools": 25,
+    "chars": [
+     21857,
+     21857
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     5464,
+     5464
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p4",
+    "case": "mcp-server-context-cost"
+   },
+   "chrome-devtools-mcp": {
+    "version": "1.17.0",
+    "tools": 38,
+    "chars": [
+     38292,
+     38292
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     9573,
+     9573
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p5",
+    "case": "mcp-server-context-cost"
+   },
+   "agent-universe-mcp": {
+    "version": "0.7.0",
+    "tools": 3,
+    "chars": [
+     6844,
+     6844
+    ],
+    "instructions_chars": 443,
+    "tokens": [
+     1822,
+     1822
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p6",
+    "case": "mcp-server-context-cost"
+   },
+   "firecrawl-mcp": {
+    "version": "3.46.0",
+    "tools": 28,
+    "chars": [
+     107503,
+     107503
+    ],
+    "instructions_chars": 1765,
+    "tokens": [
+     27317,
+     27317
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p7",
+    "case": "mcp-server-context-cost"
+   },
+   "exa-mcp-server": {
+    "version": "3.7.0",
+    "tools": 2,
+    "chars": [
+     2184,
+     2184
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     546,
+     546
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p8",
+    "case": "mcp-server-context-cost"
+   },
+   "@notionhq/notion-mcp-server": {
+    "version": "2.7.0",
+    "tools": 24,
+    "chars": [
+     76215,
+     76215
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     19054,
+     19054
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p9",
+    "case": "mcp-server-context-cost"
+   },
+   "tavily-mcp": {
+    "version": "0.2.22",
+    "tools": 5,
+    "chars": [
+     7694,
+     7694
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     1924,
+     1924
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p10",
+    "case": "mcp-server-context-cost"
+   },
+   "@wonderwhy-er/desktop-commander": {
+    "version": "0.3.7",
+    "tools": 25,
+    "chars": [
+     53512,
+     53812
+    ],
+    "instructions_chars": 786,
+    "tokens": [
+     13575,
+     13650
+    ],
+    "cell": "ubuntu_22_pk8d8cb7e4_p11",
+    "case": "mcp-server-context-cost"
+   }
+  }
+ },
+ "sdk": {
+  "page": "https://remtion.github.io/agent-error-repros/sdk-refusal-compatibility.html",
+  "limits": [
+   "Mock-response check: every response came from a mock server on 127.0.0.1 that reproduces documented provider response shapes. No provider API was called. This says what the SDK does when such a response arrives, not how often it arrives.",
+   "Only the listed versions were run. For any other version the nearest measured versions are shown and marked as not measured at your version.",
+   "The npm package `openai` and the PyPI package `openai` are different libraries; facts are per ecosystem."
+  ],
+  "packages": [
+   {
+    "ecosystem": "npm",
+    "name": "@anthropic-ai/sdk",
+    "family": "anthropic",
+    "versions": {
+     "0.32.1": {
+      "case": "sdk-refusal-anthropic",
+      "measured": "2026-12-20",
+      "with": [],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-anthropic <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check `message.stop_reason === \"refusal\"` before using the content; the call does not throw.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally with 0 characters of text.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `Error` (code ERR_STREAM_PREMATURE_CLOSE) after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p2"
+       },
+       {
+        "id": "usage_as_reported",
+        "scenario": "usage_billing_fields",
+        "level": "info",
+        "text": "Usage for the test response is reported as input 100, output 50.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p4"
+       },
+       {
+        "id": "retries_then_throws",
+        "scenario": "rate_limit_429",
+        "level": "info",
+        "text": "On HTTP 429 with 2 retries configured this version makes 3 requests about a second apart and then throws `RateLimitError`.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_-anthropic-ai-sdk-0.32.1_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && cp ../agent-error-repros/matrix/sdk-refusal-anthropic/*.mjs . && npm init -y >/dev/null && npm i @anthropic-ai/sdk@{version} && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s node probe.mjs; done"
+     },
+     "1.23.0": {
+      "case": "sdk-refusal-anthropic",
+      "measured": "2026-12-20",
+      "with": [],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-anthropic <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check `message.stop_reason === \"refusal\"` before using the content; the call does not throw.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally with 0 characters of text.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `APIConnectionError` after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p2"
+       },
+       {
+        "id": "usage_as_reported",
+        "scenario": "usage_billing_fields",
+        "level": "info",
+        "text": "Usage for the test response is reported as input 100, output 50.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p4"
+       },
+       {
+        "id": "retries_then_throws",
+        "scenario": "rate_limit_429",
+        "level": "info",
+        "text": "On HTTP 429 with 2 retries configured this version makes 3 requests about a second apart and then throws `RateLimitError`.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_-anthropic-ai-sdk-1.23.0_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && cp ../agent-error-repros/matrix/sdk-refusal-anthropic/*.mjs . && npm init -y >/dev/null && npm i @anthropic-ai/sdk@{version} && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s node probe.mjs; done"
+     }
+    }
+   },
+   {
+    "ecosystem": "npm",
+    "name": "openai",
+    "family": "openai",
+    "versions": {
+     "4.104.0": {
+      "case": "sdk-refusal-openai",
+      "measured": "2026-12-20",
+      "with": [],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-openai <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check `choices[0].message.refusal`. `finish_reason` is \"stop\" on a refusal, so branching on it treats the refusal as a normal empty answer.",
+        "basis": "measured",
+        "cell": "ubuntu_22_openai-4.104.0_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally with 0 characters of text.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_22_openai-4.104.0_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `Error` (code ERR_STREAM_PREMATURE_CLOSE) after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_22_openai-4.104.0_p2"
+       },
+       {
+        "id": "usage_as_reported",
+        "scenario": "usage_billing_fields",
+        "level": "info",
+        "text": "Usage for the test response is reported as input 1100, output 50, total 1150.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_openai-4.104.0_p4"
+       },
+       {
+        "id": "retries_then_throws",
+        "scenario": "rate_limit_429",
+        "level": "info",
+        "text": "On HTTP 429 with 2 retries configured this version makes 3 requests about a second apart and then throws `RateLimitError`.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_openai-4.104.0_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && cp ../agent-error-repros/matrix/sdk-refusal-openai/*.mjs . && npm init -y >/dev/null && npm i openai@{version} && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s node probe.mjs; done"
+     },
+     "7.80.0": {
+      "case": "sdk-refusal-openai",
+      "measured": "2026-12-20",
+      "with": [],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-openai <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check `choices[0].message.refusal`. `finish_reason` is \"stop\" on a refusal, so branching on it treats the refusal as a normal empty answer.",
+        "basis": "measured",
+        "cell": "ubuntu_22_openai-7.80.0_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally with 0 characters of text.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_22_openai-7.80.0_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `TypeError` after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_22_openai-7.80.0_p2"
+       },
+       {
+        "id": "usage_as_reported",
+        "scenario": "usage_billing_fields",
+        "level": "info",
+        "text": "Usage for the test response is reported as input 1100, output 50, total 1150.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_openai-7.80.0_p4"
+       },
+       {
+        "id": "retries_then_throws",
+        "scenario": "rate_limit_429",
+        "level": "info",
+        "text": "On HTTP 429 with 2 retries configured this version makes 3 requests about a second apart and then throws `RateLimitError`.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_openai-7.80.0_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && cp ../agent-error-repros/matrix/sdk-refusal-openai/*.mjs . && npm init -y >/dev/null && npm i openai@{version} && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s node probe.mjs; done"
+     }
+    }
+   },
+   {
+    "ecosystem": "npm",
+    "name": "@langchain/anthropic",
+    "family": "langchain",
+    "versions": {
+     "0.3.20": {
+      "case": "sdk-refusal-langchain",
+      "measured": "2026-12-20",
+      "with": [],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-langchain <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check the stop reason on the returned message for \"refusal\" before using the content; the call does not throw.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-0.3.20_p0"
+       },
+       {
+        "id": "finish_reason_null_on_refusal",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "On a refusal `finish_reason` is null in this version (the stop reason \"refusal\" is still present).",
+        "fix": "Read the stop reason, not `finish_reason`.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-0.3.20_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally with 0 characters of text.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-0.3.20_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `Error` (code ERR_STREAM_PREMATURE_CLOSE) after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-0.3.20_p2"
+       },
+       {
+        "id": "usage_input_excludes_cache",
+        "scenario": "usage_billing_fields",
+        "level": "pitfall",
+        "text": "For a provider response with 100 uncached input, 800 cache-read, 200 cache-write and 50 output tokens, this version reports input 100, output 50, total 150: its input figure does NOT include the cached tokens, and thinking tokens are not in the usage object.",
+        "fix": "When pricing, add cache-read and cache-write on top of the input figure; the total leaves them out.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-0.3.20_p4"
+       },
+       {
+        "id": "retries_then_throws",
+        "scenario": "rate_limit_429",
+        "level": "info",
+        "text": "On HTTP 429 with 2 retries configured this version makes 3 requests about a second apart and then throws `RateLimitError`.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-0.3.20_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && cp ../agent-error-repros/matrix/sdk-refusal-langchain/*.mjs . && npm init -y >/dev/null && npm i @langchain/anthropic@{version} && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s node probe.mjs; done"
+     },
+     "1.6.10": {
+      "case": "sdk-refusal-langchain",
+      "measured": "2026-12-20",
+      "with": [],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-langchain <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check the stop reason on the returned message for \"refusal\" before using the content; the call does not throw.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-1.6.10_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally with 0 characters of text.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-1.6.10_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `APIConnectionError` after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-1.6.10_p2"
+       },
+       {
+        "id": "usage_input_includes_cache",
+        "scenario": "usage_billing_fields",
+        "level": "pitfall",
+        "text": "For a provider response with 100 uncached input, 800 cache-read, 200 cache-write and 50 output tokens, this version reports input 1100, output 50, total 1150: its input figure includes the cached tokens, and thinking tokens are not in the usage object.",
+        "fix": "When pricing, subtract cache-read and cache-write from the input figure before applying the uncached rate, or cached tokens are counted twice.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-1.6.10_p4"
+       },
+       {
+        "id": "retries_then_throws",
+        "scenario": "rate_limit_429",
+        "level": "info",
+        "text": "On HTTP 429 with 2 retries configured this version makes 3 requests about a second apart and then throws `RateLimitError`.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_-langchain-anthropic-1.6.10_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && cp ../agent-error-repros/matrix/sdk-refusal-langchain/*.mjs . && npm init -y >/dev/null && npm i @langchain/anthropic@{version} && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s node probe.mjs; done"
+     }
+    },
+    "notes": [
+     {
+      "id": "usage_changes_between_versions",
+      "basis": "measured",
+      "text": "`usage_metadata.input_tokens` / `total_tokens` mean different things in 0.3.20 (150 total for the test response) and 1.6.10 (1,150 total); both leave thinking tokens out. Versions in between were not measured."
+     }
+    ]
+   },
+   {
+    "ecosystem": "npm",
+    "name": "ai",
+    "family": "vercel",
+    "versions": {
+     "5.0.301": {
+      "case": "sdk-refusal-vercel-v5",
+      "measured": "2026-12-21",
+      "with": [
+       "@ai-sdk/anthropic@2.0.117"
+      ],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-vercel-v5 <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check `result.finishReason === \"content-filter\"` (or `providerMetadata.anthropic.stopDetails.type === \"refusal\"`); the call does not throw.",
+        "basis": "measured",
+        "cell": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally with 0 characters of text.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `AI_APICallError` with status 200 after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p2"
+       },
+       {
+        "id": "usage_input_excludes_cache",
+        "scenario": "usage_billing_fields",
+        "level": "pitfall",
+        "text": "For a provider response with 100 uncached input, 800 cache-read, 200 cache-write and 50 output tokens, this version reports input 100, output 50, total 150: its input figure does NOT include the cached tokens, and cache-write tokens and thinking tokens are not in the usage object.",
+        "fix": "When pricing, add cache-read and cache-write on top of the input figure (cache-write and thinking are only in `providerMetadata.anthropic`); the total leaves them out.",
+        "basis": "measured",
+        "cell": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p4"
+       },
+       {
+        "id": "retries_then_throws",
+        "scenario": "rate_limit_429",
+        "level": "info",
+        "text": "On HTTP 429 with 2 retries configured this version makes 3 requests about a second apart and then throws `AI_RetryError`.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && cp ../agent-error-repros/matrix/sdk-refusal-vercel-v5/*.mjs . && npm init -y >/dev/null && npm i ai@{version} @ai-sdk/anthropic && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s node probe.mjs; done"
+     },
+     "7.1.15": {
+      "case": "sdk-refusal-vercel-v7",
+      "measured": "2026-12-21",
+      "with": [
+       "@ai-sdk/anthropic@4.0.125"
+      ],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-vercel-v7 <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check `result.finishReason === \"content-filter\"` (or `providerMetadata.anthropic.stopDetails.type === \"refusal\"`); the call does not throw.",
+        "basis": "measured",
+        "cell": "ubuntu_22_ai-7.1.15_-ai-sdk-anthropic-4.0.125_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally with 0 characters of text.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_22_ai-7.1.15_-ai-sdk-anthropic-4.0.125_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `AI_APICallError` with status 200 after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_22_ai-7.1.15_-ai-sdk-anthropic-4.0.125_p2"
+       },
+       {
+        "id": "usage_input_includes_cache",
+        "scenario": "usage_billing_fields",
+        "level": "pitfall",
+        "text": "For a provider response with 100 uncached input, 800 cache-read, 200 cache-write and 50 output tokens, this version reports input 1100, output 50, total 1150: its input figure includes the cached tokens.",
+        "fix": "When pricing, subtract cache-read and cache-write from the input figure before applying the uncached rate, or cached tokens are counted twice.",
+        "basis": "measured",
+        "cell": "ubuntu_22_ai-7.1.15_-ai-sdk-anthropic-4.0.125_p4"
+       },
+       {
+        "id": "retries_then_throws",
+        "scenario": "rate_limit_429",
+        "level": "info",
+        "text": "On HTTP 429 with 2 retries configured this version makes 3 requests about a second apart and then throws `AI_RetryError`.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_ai-7.1.15_-ai-sdk-anthropic-4.0.125_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && cp ../agent-error-repros/matrix/sdk-refusal-vercel-v7/*.mjs . && npm init -y >/dev/null && npm i ai@{version} @ai-sdk/anthropic && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s node probe.mjs; done"
+     }
+    },
+    "notes": [
+     {
+      "id": "usage_changes_between_majors",
+      "basis": "measured",
+      "text": "`usage.inputTokens` / `totalTokens` mean different things in ai 5.0.301 (150 total for the test response) and ai 7.1.15 (1,150 total). ai 6 was not measured. Cost code carried across the upgrade changes its result without any error."
+     }
+    ]
+   },
+   {
+    "ecosystem": "npm",
+    "name": "@google/genai",
+    "family": "genai",
+    "versions": {
+     "0.8.0": {
+      "case": "sdk-refusal-genai",
+      "measured": "2026-12-21",
+      "with": [],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-genai <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check `candidates[0].finishReason` (here \"SAFETY\") and do not rely on `response.text`: it is `undefined`, not an empty string.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-google-genai-0.8.0_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally; `response.text` is `undefined`.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-google-genai-0.8.0_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `TypeError` after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-google-genai-0.8.0_p2"
+       },
+       {
+        "id": "usage_as_reported",
+        "scenario": "usage_billing_fields",
+        "level": "info",
+        "text": "Usage for the test response is reported as input 1100, output 50, total 1160.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_-google-genai-0.8.0_p4"
+       },
+       {
+        "id": "no_retry_option",
+        "scenario": "rate_limit_429",
+        "level": "pitfall",
+        "text": "On HTTP 429 this version makes 1 request and throws `ClientError`; it has no retry option, and the error has no `status` property (the status is only in the message text).",
+        "fix": "Add your own retry with backoff, and parse the status from the message, or upgrade to a version with `httpOptions.retryOptions`.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-google-genai-0.8.0_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && cp ../agent-error-repros/matrix/sdk-refusal-genai/*.mjs . && npm init -y >/dev/null && npm i @google/genai@{version} && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s node probe.mjs; done"
+     },
+     "3.12.0": {
+      "case": "sdk-refusal-genai",
+      "measured": "2026-12-21",
+      "with": [],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-genai <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check `candidates[0].finishReason` (here \"SAFETY\") and do not rely on `response.text`: it is `undefined`, not an empty string.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-google-genai-3.12.0_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally; `response.text` is `undefined`.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-google-genai-3.12.0_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `TypeError` after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_22_-google-genai-3.12.0_p2"
+       },
+       {
+        "id": "usage_as_reported",
+        "scenario": "usage_billing_fields",
+        "level": "info",
+        "text": "Usage for the test response is reported as input 1100, output 50, total 1160.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_-google-genai-3.12.0_p4"
+       },
+       {
+        "id": "retries_then_throws",
+        "scenario": "rate_limit_429",
+        "level": "info",
+        "text": "On HTTP 429 with 2 retries configured this version makes 3 requests about a second apart and then throws `ApiError`.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_22_-google-genai-3.12.0_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && mkdir t && cd t && cp ../agent-error-repros/matrix/sdk-refusal-genai/*.mjs . && npm init -y >/dev/null && npm i @google/genai@{version} && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s node probe.mjs; done"
+     }
+    },
+    "notes": [
+     {
+      "id": "backoff_is_its_own",
+      "basis": "source_reading",
+      "text": "In 3.12.0 the waits between retries come from the SDK's own exponential backoff (initial delay 1.0 s), not from the `retry-after` header. This is from reading the SDK source; the cells cannot tell the two apart because the mock sent `retry-after: 1`."
+     }
+    ]
+   },
+   {
+    "ecosystem": "pypi",
+    "name": "litellm",
+    "family": "litellm",
+    "versions": {
+     "1.74.15": {
+      "case": "sdk-refusal-litellm",
+      "measured": "2026-12-21",
+      "with": [
+       "openai@3.74.1",
+       "tenacity@9.2.1"
+      ],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-litellm <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "No exception will tell you; and on this version the refusal field is missing too (next entry).",
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.74.15_openai-3.74.1_tenacity-9.2.1_p0"
+       },
+       {
+        "id": "refusal_field_lost",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "The message returned for a refusal has no `refusal` field: `content` is null, `finish_reason` is \"stop\", and nothing in the object says it was a refusal.",
+        "fix": "Upgrade (see `boundaries`), or read the raw provider response; with this version a refusal cannot be told from an empty answer.",
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.74.15_openai-3.74.1_tenacity-9.2.1_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally with 0 characters of text.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.74.15_openai-3.74.1_tenacity-9.2.1_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `APIConnectionError` with status 500 after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.74.15_openai-3.74.1_tenacity-9.2.1_p2"
+       },
+       {
+        "id": "usage_as_reported",
+        "scenario": "usage_billing_fields",
+        "level": "info",
+        "text": "Usage for the test response is reported as input 1100, output 50, total 1150.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.74.15_openai-3.74.1_tenacity-9.2.1_p4"
+       },
+       {
+        "id": "retry_layers_stack",
+        "scenario": "rate_limit_429",
+        "level": "pitfall",
+        "text": "With `num_retries=2`, a server that keeps answering 429 receives 5 requests, not 3: the `x-stainless-retry-count` header reads 0,1,2,0,0 (the OpenAI client's loop, then LiteLLM's own wrapper).",
+        "fix": "Use `max_retries=N` instead of `num_retries=N` for 1+N requests (see `notes` for the local check behind this).",
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.74.15_openai-3.74.1_tenacity-9.2.1_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros/matrix/sdk-refusal-litellm && python3 -m venv .venv && .venv/bin/pip install litellm=={version} openai tenacity && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s .venv/bin/python probe.py; done"
+     },
+     "1.114.2": {
+      "case": "sdk-refusal-litellm",
+      "measured": "2026-12-21",
+      "with": [
+       "openai@3.74.1",
+       "tenacity@9.2.1"
+      ],
+      "reproduce": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros && node scripts/matrix.mjs cell matrix/sdk-refusal-litellm <cell id> cell.json",
+      "facts": [
+       {
+        "id": "refusal_is_not_an_error",
+        "scenario": "http_200_refusal",
+        "level": "pitfall",
+        "text": "An HTTP 200 refusal returns normally; no exception is raised.",
+        "fix": "Check `choices[0].message.refusal`; `finish_reason` is \"stop\" on a refusal.",
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.114.2_openai-3.74.1_tenacity-9.2.1_p0"
+       },
+       {
+        "id": "empty_answer_is_not_an_error",
+        "scenario": "empty_response",
+        "level": "pitfall",
+        "text": "An HTTP 200 answer with no content returns normally with 0 characters of text.",
+        "fix": "Treat an empty answer as a failed task explicitly; no exception will tell you.",
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.114.2_openai-3.74.1_tenacity-9.2.1_p1"
+       },
+       {
+        "id": "stream_cut_error_class",
+        "scenario": "stream_interrupted",
+        "level": "info",
+        "text": "A stream that ends without its final event throws `MidStreamFallbackError` with status 500 after 7 characters were already delivered.",
+        "fix": "Do not treat text received before the error as a complete answer; the error class differs between versions, so catch broadly.",
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.114.2_openai-3.74.1_tenacity-9.2.1_p2"
+       },
+       {
+        "id": "usage_as_reported",
+        "scenario": "usage_billing_fields",
+        "level": "info",
+        "text": "Usage for the test response is reported as input 1100, output 50, total 1150.",
+        "fix": null,
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.114.2_openai-3.74.1_tenacity-9.2.1_p4"
+       },
+       {
+        "id": "retry_layers_stack",
+        "scenario": "rate_limit_429",
+        "level": "pitfall",
+        "text": "With `num_retries=2`, a server that keeps answering 429 receives 5 requests, not 3: the `x-stainless-retry-count` header reads 0,1,2,0,0 (the OpenAI client's loop, then LiteLLM's own wrapper).",
+        "fix": "Use `max_retries=N` instead of `num_retries=N` for 1+N requests (see `notes` for the local check behind this).",
+        "basis": "measured",
+        "cell": "ubuntu_3.12_litellm-1.114.2_openai-3.74.1_tenacity-9.2.1_p5"
+       }
+      ],
+      "measure_locally": "git clone https://github.com/remtion/agent-error-repros && cd agent-error-repros/matrix/sdk-refusal-litellm && python3 -m venv .venv && .venv/bin/pip install litellm=={version} openai tenacity && for s in http_200_refusal empty_response stream_interrupted official_fallback usage_billing_fields rate_limit_429; do MATRIX_PARAM=$s .venv/bin/python probe.py; done"
+     }
+    },
+    "boundaries": [
+     {
+      "id": "refusal_field",
+      "fact": "refusal_field_lost",
+      "affected": "<=1.106.12",
+      "unverified": ">1.106.12 <1.108.0",
+      "fixed": ">=1.108.0",
+      "text": "`message.refusal` is dropped up to 1.106.12 and kept from 1.108.0. Matrix cells measured 1.74.15 (dropped) and 1.114.2 (kept); 1.106.12 and 1.108.0 were checked locally, outside the matrix. Releases between those two were not checked.",
+      "fix": "Upgrade litellm to 1.108.0 or later.",
+      "basis": "local_check"
+     }
+    ],
+    "notes": [
+     {
+      "id": "retry_setting",
+      "basis": "local_check",
+      "text": "Local check on litellm 1.74.15 and 1.114.2 (openai 3.74.1), same 429 mock, not a matrix cell: `max_retries=2` sent 3 requests (retry-count 0,1,2); `num_retries=1` sent 3 (0,1,0); `num_retries=2` sent 5; `num_retries=3` sent 7; `num_retries=2, max_retries=0` still sent 5; neither option set sent 3."
+     }
+    ]
+   }
+  ]
+ }
+}
