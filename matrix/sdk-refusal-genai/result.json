@@ -1,0 +1,401 @@
+{
+  "schema": "matrix-result/3",
+  "case_sha256": "f79aa20afaf21b9890b46fcda8b5ae79cf10b370a9212a4c0b45f400ead78154",
+  "ignored": {
+    "stale_inputs": 0,
+    "wrong_environment": 0,
+    "malformed": 0,
+    "duplicate": 0,
+    "conflicting": 0
+  },
+  "title": "Google GenAI SDK (@google/genai): refusal, empty, broken stream, fallback and 429 (mock)",
+  "kind": "check",
+  "source": "own",
+  "measured": "2026-12-21",
+  "aggregate": "exact",
+  "repeats": 3,
+  "summary": null,
+  "cells": [
+    {
+      "id": "ubuntu_22_-google-genai-0.8.0_p0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@0.8.0",
+      "param": "http_200_refusal",
+      "value": {
+        "target": "@google/genai@0.8.0",
+        "scenario": "http_200_refusal",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": "SAFETY",
+          "candidates": 1,
+          "safety_blocked": true,
+          "blocked_categories": "HARM_CATEGORY_HARASSMENT",
+          "parts": 0,
+          "text_outcome": "undefined",
+          "usage_in": 412
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-0.8.0_p1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@0.8.0",
+      "param": "empty_response",
+      "value": {
+        "target": "@google/genai@0.8.0",
+        "scenario": "empty_response",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": null,
+          "candidates": 0,
+          "text_len": 0,
+          "text_outcome": "undefined",
+          "usage_in": 128,
+          "usage_total": 128
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-0.8.0_p2",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@0.8.0",
+      "param": "stream_interrupted",
+      "value": {
+        "target": "@google/genai@0.8.0",
+        "scenario": "stream_interrupted",
+        "throws": true,
+        "error": "TypeError",
+        "error_status": null,
+        "error_code": null,
+        "silent_success": false,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "partial_len": 7,
+          "chunks": 1,
+          "terminal_event": false,
+          "cause": "UND_ERR_SOCKET"
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-0.8.0_p3",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@0.8.0",
+      "param": "official_fallback",
+      "value": {
+        "target": "@google/genai@0.8.0",
+        "scenario": "official_fallback",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": "STOP",
+          "candidates": 1,
+          "model": "gemini-9.0-pro-2026-11-01",
+          "served_model_preserved": true,
+          "response_id": null,
+          "text_len": 16
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-0.8.0_p4",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@0.8.0",
+      "param": "usage_billing_fields",
+      "value": {
+        "target": "@google/genai@0.8.0",
+        "scenario": "usage_billing_fields",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": null,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": "STOP",
+          "candidates": 1,
+          "model": "gemini-9.0-pro",
+          "usage_in": 1100,
+          "usage_out": 50,
+          "usage_total": 1160,
+          "usage_cache_read": 800,
+          "usage_cache_write": null,
+          "usage_reasoning": 10
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-0.8.0_p5",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@0.8.0",
+      "param": "rate_limit_429",
+      "value": {
+        "target": "@google/genai@0.8.0",
+        "scenario": "rate_limit_429",
+        "throws": true,
+        "error": "ClientError",
+        "error_status": null,
+        "error_code": null,
+        "silent_success": false,
+        "http": "429",
+        "requests": 1,
+        "signal": {
+          "retry_after_seconds": 1,
+          "retry_supported": false,
+          "status_in_message": 429,
+          "gaps_ge_900ms": [],
+          "waited_ge_900ms": null,
+          "retry_count_header_seq": null,
+          "retry_groups": null
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-3.12.0_p0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@3.12.0",
+      "param": "http_200_refusal",
+      "value": {
+        "target": "@google/genai@3.12.0",
+        "scenario": "http_200_refusal",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": "SAFETY",
+          "candidates": 1,
+          "safety_blocked": true,
+          "blocked_categories": "HARM_CATEGORY_HARASSMENT",
+          "parts": 0,
+          "text_outcome": "undefined",
+          "usage_in": 412
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-3.12.0_p1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@3.12.0",
+      "param": "empty_response",
+      "value": {
+        "target": "@google/genai@3.12.0",
+        "scenario": "empty_response",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": null,
+          "candidates": 0,
+          "text_len": 0,
+          "text_outcome": "undefined",
+          "usage_in": 128,
+          "usage_total": 128
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-3.12.0_p2",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@3.12.0",
+      "param": "stream_interrupted",
+      "value": {
+        "target": "@google/genai@3.12.0",
+        "scenario": "stream_interrupted",
+        "throws": true,
+        "error": "TypeError",
+        "error_status": null,
+        "error_code": null,
+        "silent_success": false,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "partial_len": 7,
+          "chunks": 1,
+          "terminal_event": false,
+          "cause": "UND_ERR_SOCKET"
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-3.12.0_p3",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@3.12.0",
+      "param": "official_fallback",
+      "value": {
+        "target": "@google/genai@3.12.0",
+        "scenario": "official_fallback",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": "STOP",
+          "candidates": 1,
+          "model": "gemini-9.0-pro-2026-11-01",
+          "served_model_preserved": true,
+          "response_id": "resp_mock_fallback",
+          "text_len": 16
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-3.12.0_p4",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@3.12.0",
+      "param": "usage_billing_fields",
+      "value": {
+        "target": "@google/genai@3.12.0",
+        "scenario": "usage_billing_fields",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": null,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": "STOP",
+          "candidates": 1,
+          "model": "gemini-9.0-pro",
+          "usage_in": 1100,
+          "usage_out": 50,
+          "usage_total": 1160,
+          "usage_cache_read": 800,
+          "usage_cache_write": null,
+          "usage_reasoning": 10
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_-google-genai-3.12.0_p5",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@google/genai@3.12.0",
+      "param": "rate_limit_429",
+      "value": {
+        "target": "@google/genai@3.12.0",
+        "scenario": "rate_limit_429",
+        "throws": true,
+        "error": "ApiError",
+        "error_status": 429,
+        "error_code": null,
+        "silent_success": false,
+        "http": "429",
+        "requests": 3,
+        "signal": {
+          "retry_after_seconds": 1,
+          "retry_supported": true,
+          "status_in_message": null,
+          "gaps_ge_900ms": [
+            true,
+            true
+          ],
+          "waited_ge_900ms": true,
+          "retry_count_header_seq": null,
+          "retry_groups": null
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    }
+  ]
+}
