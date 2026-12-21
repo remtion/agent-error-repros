@@ -1,0 +1,86 @@
+{
+  "schema": "matrix-result/3",
+  "case_sha256": "3b018c6983db0f68394fc1c20e3434bbd8621089485c3b55d68882a745ea690c",
+  "ignored": {
+    "stale_inputs": 0,
+    "wrong_environment": 0,
+    "malformed": 0,
+    "duplicate": 0,
+    "conflicting": 0
+  },
+  "title": "What an MCP server costs before its first tool call — more servers, batch 2 (Linux only)",
+  "kind": "benchmark",
+  "source": "own",
+  "measured": "2026-12-21",
+  "aggregate": "median",
+  "repeats": 3,
+  "summary": null,
+  "cells": [
+    {
+      "id": "ubuntu_22_pk7edf8322_p0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@aikidosec/mcp@1.0.37,@sveltejs/mcp@0.1.31,@ui5/mcp-server@0.3.3",
+      "param": "@aikidosec/mcp",
+      "value": {
+        "package": "@aikidosec/mcp@1.0.37",
+        "answered": true,
+        "ready_ms": 174,
+        "ready_ms_range": "173–175",
+        "tools": 13,
+        "tool_definition_chars": 22429,
+        "instructions_chars": 0,
+        "approx_tokens": 5607
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk7edf8322_p1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@aikidosec/mcp@1.0.37,@sveltejs/mcp@0.1.31,@ui5/mcp-server@0.3.3",
+      "param": "@sveltejs/mcp",
+      "value": {
+        "package": "@sveltejs/mcp@0.1.31",
+        "answered": true,
+        "ready_ms": 816,
+        "ready_ms_range": "806–822",
+        "tools": 4,
+        "tool_definition_chars": 24979,
+        "instructions_chars": 262,
+        "approx_tokens": 6310
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_pk7edf8322_p2",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "@aikidosec/mcp@1.0.37,@sveltejs/mcp@0.1.31,@ui5/mcp-server@0.3.3",
+      "param": "@ui5/mcp-server",
+      "value": {
+        "package": "@ui5/mcp-server@0.3.3",
+        "answered": true,
+        "ready_ms": 809,
+        "ready_ms_range": "809–810",
+        "tools": 10,
+        "tool_definition_chars": 16018,
+        "instructions_chars": 0,
+        "approx_tokens": 4005
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    }
+  ]
+}

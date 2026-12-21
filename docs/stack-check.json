@@ -378,6 +378,51 @@
     ],
     "cell": "ubuntu_22_pkf511091a_p11",
     "case": "mcp-server-context-cost-more"
+   },
+   "@aikidosec/mcp": {
+    "version": "1.0.37",
+    "tools": 13,
+    "chars": [
+     22429,
+     22429
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     5607,
+     5607
+    ],
+    "cell": "ubuntu_22_pk7edf8322_p0",
+    "case": "mcp-server-context-cost-more2"
+   },
+   "@sveltejs/mcp": {
+    "version": "0.1.31",
+    "tools": 4,
+    "chars": [
+     24979,
+     24979
+    ],
+    "instructions_chars": 262,
+    "tokens": [
+     6310,
+     6310
+    ],
+    "cell": "ubuntu_22_pk7edf8322_p1",
+    "case": "mcp-server-context-cost-more2"
+   },
+   "@ui5/mcp-server": {
+    "version": "0.3.3",
+    "tools": 10,
+    "chars": [
+     16018,
+     16018
+    ],
+    "instructions_chars": 0,
+    "tokens": [
+     4005,
+     4005
+    ],
+    "cell": "ubuntu_22_pk7edf8322_p2",
+    "case": "mcp-server-context-cost-more2"
    }
   }
  },
