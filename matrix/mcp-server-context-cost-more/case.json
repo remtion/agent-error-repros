@@ -1,0 +1,70 @@
+{
+  "title": "What an MCP server costs before its first tool call — more servers (Linux only)",
+  "question": "How long does each server take to answer initialize, and how large are the tool definitions it puts into every session?",
+  "kind": "benchmark",
+  "source": "own",
+  "runtime": "node",
+  "versions": [
+    "22"
+  ],
+  "os": [
+    "ubuntu-latest"
+  ],
+  "script": "bench.mjs",
+  "packages": {
+    "@modelcontextprotocol/server-pdf": [
+      "2.2.0"
+    ],
+    "@processon/mcp-server-processon-node": [
+      "1.0.10"
+    ],
+    "@bytebase/dbhub": [
+      "2.3.0"
+    ],
+    "@cnbcool/mcp-server": [
+      "0.6.7"
+    ],
+    "mongodb-mcp-server": [
+      "3.6.0"
+    ],
+    "@modelcontextprotocol/server-everything": [
+      "2.5.0"
+    ],
+    "next-devtools-mcp": [
+      "0.4.2"
+    ],
+    "@azure-devops/mcp": [
+      "2.11.1"
+    ],
+    "@mastra/mcp-docs-server": [
+      "1.4.3"
+    ],
+    "@softeria/ms-365-mcp-server": [
+      "0.207.1"
+    ],
+    "@modelcontextprotocol/server-github": [
+      "2025.4.8"
+    ],
+    "@sap-ux/fiori-mcp-server": [
+      "1.18.17"
+    ]
+  },
+  "params": [
+    "@modelcontextprotocol/server-pdf --stdio",
+    "@processon/mcp-server-processon-node",
+    "@bytebase/dbhub --demo",
+    "@cnbcool/mcp-server",
+    "mongodb-mcp-server",
+    "@modelcontextprotocol/server-everything",
+    "next-devtools-mcp",
+    "@azure-devops/mcp example-org",
+    "@mastra/mcp-docs-server",
+    "@softeria/ms-365-mcp-server",
+    "@modelcontextprotocol/server-github",
+    "@sap-ux/fiori-mcp-server"
+  ],
+  "aggregate": "median",
+  "repeats": 3,
+  "timeout_s": 120,
+  "reviewed_by": "remtion"
+}

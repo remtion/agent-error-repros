@@ -1,0 +1,34 @@
+{
+  "title": "What an MCP server costs before its first tool call — more servers, batch 2 (Linux only)",
+  "question": "How long does each server take to answer initialize, and how large are the tool definitions it puts into every session?",
+  "kind": "benchmark",
+  "source": "own",
+  "runtime": "node",
+  "versions": [
+    "22"
+  ],
+  "os": [
+    "ubuntu-latest"
+  ],
+  "script": "bench.mjs",
+  "packages": {
+    "@aikidosec/mcp": [
+      "1.0.37"
+    ],
+    "@sveltejs/mcp": [
+      "0.1.31"
+    ],
+    "@ui5/mcp-server": [
+      "0.3.3"
+    ]
+  },
+  "params": [
+    "@aikidosec/mcp",
+    "@sveltejs/mcp",
+    "@ui5/mcp-server"
+  ],
+  "aggregate": "median",
+  "repeats": 3,
+  "timeout_s": 120,
+  "reviewed_by": "remtion"
+}
