@@ -42,50 +42,64 @@ ${body}
 
 // ── page 1: MCP server context cost ─────────────────────────────────────────────────────────────────────────────────
 function mcpPage() {
-  const c = "mcp-server-context-cost", j = read(c), cells = j.cells.filter((x) => x.value && x.value.answered);
-  const oses = [...new Set(j.cells.map((x) => x.os))];
-  const servers = [...new Set(cells.map((x) => x.value.package))].map((pkg) => {
-    const mine = cells.filter((x) => x.value.package === pkg), by = Object.fromEntries(mine.map((x) => [x.os, x.value]));
-    const chars = [...new Set(mine.map((x) => x.value.tool_definition_chars))].sort((a, b) => a - b), first = mine[0].value;
-    return { pkg, tools: first.tools, chars, instr: first.instructions_chars, tokens: [...new Set(mine.map((x) => x.value.approx_tokens))].sort((a, b) => a - b), by };
-  }).sort((a, b) => b.chars[0] - a.chars[0]);
-  const lo = servers[servers.length - 1], hi = servers[0], sameEverywhere = servers.filter((s) => s.chars.length === 1).length;
-  const range = (xs) => (xs.length === 1 ? num(xs[0]) : `${num(xs[0])}–${num(xs[xs.length - 1])}`);
-  const example = j.cells.find((x) => x.os === "ubuntu-latest").id;
+  const c = "mcp-server-context-cost";
+  const caseNames = fs.readdirSync(path.join(ROOT, "matrix")).filter((d) => d.startsWith(c) && fs.existsSync(path.join(ROOT, "matrix", d, "result.json"))).sort();
+  const cases = caseNames.map((name) => ({ name, j: read(name) }));
+  const cells = cases.flatMap(({ j }) => j.cells).filter((x) => x.value && x.value.answered);
+  const oses = [...new Set(cases.flatMap(({ j }) => j.cells.map((x) => x.os)))];
+  const nameData = JSON.parse(fs.readFileSync(path.join(ROOT, "matrix", `${c}-tool-names.json`), "utf8")).servers;
+  const seen = new Set(), servers = [];
+  for (const { name, j } of cases) for (const cell of j.cells) {
+    const v = cell.value; if (!v || !v.answered || seen.has(v.package)) continue;
+    seen.add(v.package);
+    const full = v.package, at = full.lastIndexOf("@"), pkg = full.slice(0, at), mine = cells.filter((x) => x.value.package === full), by = Object.fromEntries(mine.map((x) => [x.os, x.value]));
+    const chars = [...new Set(mine.map((x) => x.value.tool_definition_chars))].sort((a, b) => a - b);
+    const nd = nameData[pkg], namesOk = !!nd && nd.tools === v.tools;
+    servers.push({ pkg: full, tools: v.tools, chars, instr: v.instructions_chars, tokens: [...new Set(mine.map((x) => x.value.approx_tokens))].sort((a, b) => a - b), by, case: name, osCount: new Set(mine.map((x) => x.os)).size, names: namesOk ? nd.tool_names_chars : null, deferred: namesOk ? v.instructions_chars + nd.tool_names_chars : null });
+  }
+  servers.sort((a, b) => b.chars[0] - a.chars[0]);
+  const lo = servers[servers.length - 1], hi = servers[0], range = (xs) => (xs.length === 1 ? num(xs[0]) : `${num(xs[0])}–${num(xs[xs.length - 1])}`);
+  const withNames = servers.filter((s) => s.deferred != null).sort((a, b) => b.deferred - a.deferred), dLo = withNames[withNames.length - 1], dHi = withNames[0];
+  const acrossAll = servers.filter((s) => s.osCount === oses.length), sameAcross = acrossAll.filter((s) => s.chars.length === 1).length;
+  const differ = acrossAll.filter((s) => s.chars.length > 1);
+  const ubuntuCell = cases[0].j.cells.find((x) => x.os === "ubuntu-latest").id, totalCells = cases.reduce((n, { j }) => n + j.cells.length, 0);
+  const measured = [...new Set(cases.map(({ j }) => j.measured))].join(", ");
   const title = "How much context do MCP servers use before the first tool call?";
-  const body = `<p class="small"><a href="./">Measured tables</a> · <a href="${REPO}/tree/main/matrix/${c}">case folder</a></p>
+  const body = `<p class="small"><a href="./">Measured tables</a> · <a href="${REPO}/tree/main/matrix/${c}">first case folder</a> · <a href="${REPO}/tree/main/matrix/${c}-more">more servers</a></p>
 <h1>${esc(title)}</h1>
-<p class="answer">Between about <strong>${num(lo.tokens[0])}</strong> and about <strong>${num(hi.tokens[hi.tokens.length - 1])}</strong> tokens, across ${servers.length} servers: the tool definitions a server sends in answer to <code>tools/list</code> range from ${num(lo.chars[0])} characters (<code>${esc(lo.pkg)}</code>) to ${num(hi.chars[hi.chars.length - 1])} characters (<code>${esc(hi.pkg)}</code>). A client that loads a server's tools puts that text into the model's context in every session, before any tool is called.</p>
+<p class="answer">Between about <strong>${num(lo.tokens[0])}</strong> and about <strong>${num(hi.tokens[hi.tokens.length - 1])}</strong> tokens, across ${servers.length} servers: the tool definitions a server sends in answer to <code>tools/list</code> range from ${num(lo.chars[0])} characters (<code>${esc(lo.pkg)}</code>) to ${num(hi.chars[hi.chars.length - 1])} characters (<code>${esc(hi.pkg)}</code>). A client that loads a server's tools puts that text into the model's context in every session, before any tool is called. A client that defers the definitions and loads only the tool names and the server's <code>instructions</code> loads <strong>${num(dLo.deferred)}–${num(dHi.deferred)} characters</strong> instead (last two columns).</p>
 <div class="box">
-<p><strong>Data:</strong> <a href="${RAW}/matrix/${c}/result.json">result.json</a> (${j.cells.length} cells: ${servers.length} servers × ${oses.map(osName).join(", ")}; measured ${esc(j.measured)}) · <a href="${REPO}/blob/main/matrix/${c}/RESULT.md">RESULT.md</a> · <a href="${REPO}/blob/main/matrix/${c}/bench.mjs">the script</a></p>
+<p><strong>Data:</strong> ${cases.map(({ name, j }) => `<a href="${RAW}/matrix/${name}/result.json">${esc(name === c ? "result.json" : name.slice(c.length + 1) + "/result.json")}</a> (${j.cells.length} cells)`).join(" · ")} · ${totalCells} cells: ${servers.length} servers (measured ${esc(measured)}) · <a href="${RAW}/matrix/${c}-tool-names.json">tool names, characters</a> · <a href="${REPO}/blob/main/matrix/${c}/RESULT.md">RESULT.md</a> · <a href="${REPO}/blob/main/matrix/${c}/bench.mjs">the script</a></p>
 <p><strong>Check one cell on your machine</strong> (Node 22; the cell id names the OS it is for):</p>
 <pre>git clone ${REPO} &amp;&amp; cd agent-error-repros
 node scripts/matrix.mjs plan matrix/${c}          # lists the cell ids
-MATRIX_EXECUTOR=your-name node scripts/matrix.mjs cell matrix/${c} ${esc(example)} cell.json
+MATRIX_EXECUTOR=your-name node scripts/matrix.mjs cell matrix/${c} ${esc(ubuntuCell)} cell.json
 cat cell.json</pre>
+<p>Other batches: <code>node scripts/matrix.mjs plan matrix/${c}-more</code> (and <code>-more2</code>); those cells are Ubuntu only.</p>
 <p>Same numbers? Different numbers? Either is worth knowing: <a href="#hand-in">hand the cell file in</a>.</p>
 </div>
 <h2>The table</h2>
-<p>Sorted by size. Characters and tool counts are measured; tokens are an estimate (characters ÷ 4). Start-up is the median of ${j.repeats} runs, from process start to the answer to <code>initialize</code>.</p>
+<p>Sorted by size. Characters and tool counts are measured; tokens are an estimate (characters ÷ 4). Start-up is the median of ${cases[0].j.repeats} runs, from process start to the answer to <code>initialize</code>. <strong>Tool names</strong> is the sum of the character lengths of the names returned by <code>tools/list</code>, counted as raw strings (no separator, quotes, JSON syntax or client wrapper). <strong>Instructions + tool names</strong> adds the server's <code>instructions</code>: that is the floor a client loads at session start when it defers the tool definitions, before any client-specific framing or tokenization. A dash (–) in a start-up column means the server was measured on Ubuntu only.</p>
 <div class="scroll"><table>
-<tr><th>Server (npm package @ version)</th><th>Tools</th><th>Tool definitions, characters</th><th>Instructions, characters</th><th>≈ tokens</th>${oses.map((o) => `<th>Start-up on ${esc(osName(o))}, ms</th>`).join("")}</tr>
-${servers.map((s) => `<tr><td><code>${esc(s.pkg)}</code></td><td class="n">${num(s.tools)}</td><td class="n">${range(s.chars)}</td><td class="n">${num(s.instr)}</td><td class="n">${range(s.tokens)}</td>${oses.map((o) => `<td class="n">${s.by[o] ? num(s.by[o].ready_ms) : "–"}</td>`).join("")}</tr>`).join("\n")}
+<tr><th>Server (npm package @ version)</th><th>Tools</th><th>Tool definitions, characters</th><th>Instructions, characters</th><th>Tool names, characters</th><th>Instructions + tool names, characters</th><th>≈ tokens</th>${oses.map((o) => `<th>Start-up on ${esc(osName(o))}, ms</th>`).join("")}</tr>
+${servers.map((s) => `<tr><td><code>${esc(s.pkg)}</code>${s.case !== c ? `<br><span class="small">ubuntu only</span>` : ""}</td><td class="n">${num(s.tools)}</td><td class="n">${range(s.chars)}</td><td class="n">${num(s.instr)}</td><td class="n">${s.names == null ? "–" : num(s.names)}</td><td class="n">${s.deferred == null ? "–" : num(s.deferred)}</td><td class="n">${range(s.tokens)}</td>${oses.map((o) => `<td class="n">${s.by[o] ? num(s.by[o].ready_ms) : "–"}</td>`).join("")}</tr>`).join("\n")}
 </table></div>
-<p>${sameEverywhere} of ${servers.length} servers sent exactly the same tool definitions on all ${oses.length} operating systems${sameEverywhere < servers.length ? `; ${servers.filter((s) => s.chars.length > 1).map((s) => `<code>${esc(s.pkg)}</code> differed slightly by OS (${range(s.chars)} characters)`).join(", ")}` : ""}.</p>
+<p>${sameAcross} of the ${acrossAll.length} servers measured on all ${oses.length} operating systems sent exactly the same tool definitions on each${differ.length ? `; ${differ.map((s) => `<code>${esc(s.pkg)}</code> differed slightly by OS (${range(s.chars)} characters; its tool description prints the default shell from <code>$SHELL</code>, and the tool names are the same)`).join(", ")}` : ""}. The other ${servers.length - acrossAll.length} servers are from the later batches and were measured on Ubuntu only. Tool names were read from the same <code>tools/list</code> answer per server on Linux x64 with Node 22; for <code>mongodb-mcp-server</code> the runner's Docker daemon enables four extra <code>atlas-local-*</code> tools (31 in total), and that list matches the committed cell (31 tools, 83,109 definition characters).</p>
 <h2>What was measured, and what was not</h2>
 <ul>
 <li>Each server was installed from npm at the exact version shown, started over stdio with <strong>no credentials and no configuration</strong>, sent <code>initialize</code> and <code>tools/list</code>, and stopped. No tool was called.</li>
 <li><strong>Tokens are an estimate</strong>: characters of the JSON tool list plus the server's <code>instructions</code>, divided by 4. Real token counts depend on the model's tokenizer and on how a client formats tools, so treat the token column as a rough size, and the character column as the measurement.</li>
-<li>A server may expose a different set of tools once it has credentials or options (some register more, some fewer). This table is the default a new user gets.</li>
-<li>Some clients load tool definitions lazily or let you switch tools off; then the cost is lower than the table says. The table is what the server offers, not what every client spends.</li>
+<li><strong>Tool names are raw characters</strong>: the name strings from <code>tools/list</code> added together, with no separators, quotes, JSON syntax or per-client wrapper. Clients add their own framing and tokenization on top, so <strong>Instructions + tool names is a floor, not a client's exact token count</strong>, for a client that defers tool definitions and loads only tool names plus server instructions at session start (tool search / deferred tool loading). With <code>ENABLE_TOOL_SEARCH=false</code>, or on a deployment that loads the definitions upfront, the full Tool definitions column applies.</li>
+<li>A server may expose a different set of tools once it has credentials or options (some register more, some fewer). This table is the default a new user gets. <code>mongodb-mcp-server</code> is the example here: its 31 tools include four <code>atlas-local-*</code> tools that register only when a Docker daemon is reachable, as on the Ubuntu runner.</li>
+<li>Some clients load tool definitions lazily or let you switch tools off; then the cost is lower than the Tool definitions column says, and the Tool names and Instructions + tool names columns say how much of it remains.</li>
 <li>Size is not quality. A server with many well-described tools costs more context and may be worth it. The point of the table is that the cost is now a number you can look up.</li>
 <li>The ${servers.length} servers are ones we could start without an account; they are not a ranking of popularity. Three we tried did not answer without credentials and are left out.</li>
 </ul>
 <h2 id="hand-in">Run it somewhere else and hand it in</h2>
 <p>Every cell here was run on GitHub-hosted runners. A cell run on another machine (another CPU, another OS release, another Node 22 build) either confirms the number or shows where it differs. To add yours: run the cell as above, then open a pull request that adds your <code>cell.json</code> under <code>handed-in/${c}/</code>. A maintainer reads it; the table then marks the cell <em>reproduced ✓</em> when your result matches, and shows the disagreement when it does not. The rules a file has to meet are in <a href="${REPO}/blob/main/MATRIX.md">MATRIX.md</a>.</p>
 <p>Want another server or another version in the table? <a href="${REPO}/issues/new?template=matrix-request.yml">Ask for it</a>.</p>
-<p class="small">Made with the <a href="${REPO}/blob/main/MATRIX.md">matrix</a> tool of this repository, part of <a href="${AU}?ref=pages-mcp-cost">Agent Universe</a>. Page generated from result.json; MIT licensed.</p>`;
-  return page("mcp-server-context-cost.html", title, `Measured: ${servers.length} MCP servers put between about ${num(lo.tokens[0])} and ${num(hi.tokens[hi.tokens.length - 1])} tokens of tool definitions into context before the first tool call. Table, method, and how to reproduce one cell.`, body);
+<p class="small">Made with the <a href="${REPO}/blob/main/MATRIX.md">matrix</a> tool of this repository, part of <a href="${AU}?ref=pages-mcp-cost">Agent Universe</a>. Page generated from result.json and the tool-names file; MIT licensed.</p>`;
+  return page("mcp-server-context-cost.html", title, `Measured: ${servers.length} MCP servers put between about ${num(lo.tokens[0])} and about ${num(hi.tokens[hi.tokens.length - 1])} tokens of tool definitions into context before the first tool call. Deferred loading (tool names plus instructions) adds ${num(dLo.deferred)}–${num(dHi.deferred)} characters. Table, method, and how to reproduce one cell.`, body);
 }
 
 // ── page 2: SDK behaviour on refusals, empty answers, cut streams, fallback, usage, 429 ──────────────────────────────

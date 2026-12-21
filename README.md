@@ -12,10 +12,10 @@ Each folder holds one script that reproduces a failure on your own machine and p
 
 ## Measured tables (web pages)
 
-- [How much context do MCP servers use before the first tool call?](https://remtion.github.io/agent-error-repros/mcp-server-context-cost.html) — 12 servers × 3 operating systems
+- [How much context do MCP servers use before the first tool call?](https://remtion.github.io/agent-error-repros/mcp-server-context-cost.html) — 27 servers (12 on 3 operating systems, 15 on Ubuntu only); tool definitions, instructions and tool-name lengths, so the deferred-loading floor sits beside the upfront cost
 - [Which AI SDKs raise an error when the model refuses?](https://remtion.github.io/agent-error-repros/sdk-refusal-compatibility.html) — 12 SDK versions, mock-response check
 
-The pages are generated from the `result.json` files by `node scripts/pages.mjs`.
+The pages are generated from the `result.json` files by `node scripts/pages.mjs`; the tool-name lengths on the MCP page come from [`matrix/mcp-server-context-cost-tool-names.json`](matrix/mcp-server-context-cost-tool-names.json).
 
 The same facts for programs: [`docs/stack-check.json`](https://remtion.github.io/agent-error-repros/stack-check.json), written by `node scripts/stack-data.mjs`. It maps an MCP server name to its measured size and an SDK name and version to what was measured about it. The script refuses to write a sentence the results no longer support.
 
