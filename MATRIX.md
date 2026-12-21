@@ -41,7 +41,7 @@ The script's last line is one JSON object. Any fields are allowed. These are und
 outcome and the costs are added. A run that prints no line counts as `ERROR` (`INCOMPLETE` if it hit the timeout), and a
 line without a known code counts as `UNCERTAIN` — never as a pass.
 
-`result.json` (`schema: "matrix-result/2"`) carries a `summary` whenever outcome codes are present: `units`, `outcomes`,
+`result.json` carries a `summary` whenever outcome codes are present: `units`, `outcomes`,
 `pass`, `pass_rate`, `cost_usd`, `cost_basis`, `cost_per_successful_task`, `billed_on_refusal`, `reproduced_cells`,
 `reviewed_cells`. **Cost per successful task is the cost of every run, failed and refused ones included, divided by the
 number of `PASS`.**
@@ -51,11 +51,8 @@ number of `PASS`.**
 - **reproduced ✓n** — n different executors ran the cell and got the same result.
 - **reviewed ✓n** — n reviewers, none of whom ran the cell, gave its result the same outcome code.
 
-They are independent: a result can be reproduced but unreviewed, or reviewed but run only once. A review is a file:
-
-    {"kind": "review", "id": "<cell id>", "reviewer": "<name>", "outcome": "<code>"}
-
-For a `tally` cell add `"executor"` and `"run"` (0-based) to review one run. One review is shown as "needs a second";
+They are independent: a result can be reproduced but unreviewed, or reviewed but run only once. A review is a file written by `matrix.mjs review` (it binds the review to the case inputs and to the result reviewed).
+A `tally` cell is reviewed one run at a time. One review is shown as "needs a second";
 two that agree replace the script's own code (the table says what it was); reviewers who disagree make it `UNCERTAIN`.
 Cell files from other executors and review files go into `handed-in/<case>/` through a pull request a maintainer reads;
 the workflow folds them in with the runners' cells. Treat them as data: the table escapes and length-caps everything.
@@ -70,6 +67,27 @@ On GitHub: Actions → matrix → Run workflow, with the case folder name. Tick 
 
 Anyone can run a cell on their own machine and hand in the cell file. Set `MATRIX_EXECUTOR=<name>` when doing so. When
 several executors hand in the same cell, it gets a value only if they agree, and the table marks it `✓n`.
+
+## What the table refuses to count
+
+Each of these was a way to end up with a wrong table, found by an independent QA pass:
+
+| Situation | What happens |
+|---|---|
+| A run prints a result line, then exits non-zero or hits the timeout | `exact` / `median`: the cell has no value (`run failed (exit 7)`, `timed out`). `tally`: that run is `ERROR` / `INCOMPLETE`; its cost still counts |
+| Reviewers call such a run `PASS` | Not applied. A run that did not end cleanly cannot be reviewed, and a script-reported `ERROR` / `INCOMPLETE` cannot be reviewed into `PASS` |
+| The same folder or file is handed in twice | Counted once |
+| One executor hands in two different files for one cell | Neither is used |
+| The script, a fixture or `case.json` changed after a cell file or review was made; or the file belongs to another case | Not used: every cell file and review carries the SHA-256 of the case folder it was made from (`case_sha256`), and a review also the hash of the exact result it is about (`result_sha256`) |
+| A cell file was made on another OS or runtime version than its cell names | Not used. `matrix.mjs cell` refuses to start on such a machine (exit 3, nothing installed or run) |
+| A handed-in file states a `value` | Ignored: the value is always worked out again from the file's runs |
+
+Pooled runs of several executors in a `tally` cell are more units of work, not a reproduction, so `tally` cells never get
+the reproduced mark. `result.json` (`schema: "matrix-result/3"`) lists what was left out under `ignored`, and `RESULT.md` says so in one line.
+
+Write a review with the tool, so that it carries the right hashes:
+
+    node scripts/matrix.mjs review matrix/<case> <cell file> <reviewer> <outcome> [run]
 
 ## Who may run what
 

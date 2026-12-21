@@ -9,6 +9,14 @@
 //   node scripts/matrix.mjs plan     <case dir>                  print the grid as JSON (GitHub Actions matrix form)
 //   node scripts/matrix.mjs cell     <case dir> <cell id> <out>  run one cell on this machine and write its cell file
 //   node scripts/matrix.mjs table    <case dir> <dir> [<dir>...]  fold every cell file and review file found into RESULT.md + result.json
+//   node scripts/matrix.mjs review   <case dir> <cell file> <reviewer> <outcome> [run]   write a review file for that cell file
+//
+// What the table refuses to count (each was a way to get a wrong table):
+//   - a run that printed a result but exited non-zero or timed out: no value (exact, median), ERROR / INCOMPLETE (tally)
+//   - a cell file or review made from other inputs: every file carries the SHA-256 of the case folder it was made from
+//   - a cell file made on another OS or runtime than its cell names; `cell` refuses to start on such a machine
+//   - the same file handed in twice (counted once); two different files from one executor for one cell (neither counted)
+//   - a "value" written into a handed-in file: the value is always worked out again from the file's runs
 //
 // The script prints ONE line of JSON (an object) as its last line of stdout. That line is the cell's result.
 //   aggregate "exact"  (default)  a cell counts only when every run printed the same line
@@ -101,6 +109,27 @@ function lastJsonLine(text) {
   const lines = String(text ?? "").trim().split(/\r?\n/);
   try { const v = JSON.parse(lines[lines.length - 1] ?? ""); return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null; } catch { return null; }
 }
+const sha256 = (x) => createHash("sha256").update(x).digest("hex");
+/** A run counts only when the process itself ended cleanly: a PASS line followed by exit 7 or a timeout is not a pass. */
+export const runOk = (r) => Boolean(r) && r.exit === 0 && r.timed_out !== true;
+const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+/** Hash of everything a case is made of (case.json, the script, fixtures). A cell file or a review made for other inputs carries another hash and is not used. */
+export function caseHash(dir) {
+  const h = createHash("sha256");
+  for (const f of fs.readdirSync(dir).filter((f) => f !== "RESULT.md" && f !== "result.json").sort()) { const st = fs.lstatSync(path.join(dir, f)); if (!st.isFile()) continue; h.update(f).update("\0").update(fs.readFileSync(path.join(dir, f))).update("\0"); }
+  return h.digest("hex");
+}
+/** Hash of the thing a review is about: the cell's value (exact, median) or one run's line (tally). */
+export const resultHash = (v) => sha256(JSON.stringify(v ?? null));
+const OS_PLATFORM = { "ubuntu-latest": "linux", "macos-latest": "darwin", "windows-latest": "win32" };
+/** Why this machine may not produce (or did not validly produce) that cell, or null. platform is "linux x64", runtime "v22.24.0" / "Python 3.13.18". */
+export function envProblem(cell, spec, platform, runtime) {
+  const want = OS_PLATFORM[cell.os], have = String(platform ?? "").split(" ")[0];
+  if (have !== want) return `cell is for ${cell.os} (${want}); this is ${have || "unknown"}`;
+  const ver = String(runtime ?? ""), prefix = spec.runtime === "node" ? `v${cell.version}.` : `Python ${cell.version}.`;
+  if (!ver.startsWith(prefix)) return `cell is for ${spec.runtime} ${cell.version}; this is ${ver || "unknown"}`;
+  return null;
+}
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 /** Fold the result lines of several runs into one value, or null when they cannot be folded. */
@@ -109,7 +138,8 @@ export function fold(lines, aggregate, runs = []) {
     if (!lines.length) return null;
     const outcomes = {}; let cost = 0, anyCost = false, billed = true, billedOnRefusal = false;
     lines.forEach((l, i) => {
-      const code = l === null ? (runs[i]?.timed_out ? "INCOMPLETE" : "ERROR") : OUTCOMES.includes(l.outcome) ? l.outcome : "UNCERTAIN"; // a line without a known code is not a pass
+      const r = runs[i], failed = r !== undefined && !runOk(r);   // the process's own ending comes first: PASS printed, then exit 7 or a timeout, is not a pass
+      const code = r?.timed_out ? "INCOMPLETE" : failed || l === null ? "ERROR" : OUTCOMES.includes(l.outcome) ? l.outcome : "UNCERTAIN"; // a line without a known code is not a pass
       outcomes[code] = (outcomes[code] ?? 0) + 1;
       if (l && typeof l.cost_usd === "number" && Number.isFinite(l.cost_usd) && l.cost_usd >= 0) { cost += l.cost_usd; anyCost = true; if (l.cost_basis !== "billed") billed = false; if (code.startsWith("REFUSAL") && (l.cost_usd > 0 || l.billed_on_refusal === true)) billedOnRefusal = true; }
       else if (l && l.billed_on_refusal === true && code.startsWith("REFUSAL")) billedOnRefusal = true;
@@ -117,6 +147,7 @@ export function fold(lines, aggregate, runs = []) {
     return { outcomes, runs: lines.length, ...(anyCost ? { cost_usd: Math.round(cost * 1e6) / 1e6, cost_basis: billed ? "billed" : "estimated" } : {}), ...(billedOnRefusal ? { billed_on_refusal: true } : {}) };
   }
   if (!lines.length || lines.some((l) => l === null)) return null;
+  if (runs.some((r) => r !== undefined && !runOk(r))) return null; // a run that exited non-zero or timed out gives the cell no value, whatever it printed
   if (lines.some((l) => "outcome" in l && !OUTCOMES.includes(l.outcome))) return null; // an outcome field must carry a known code
   if (aggregate === "exact") { const first = JSON.stringify(lines[0]); return lines.every((l) => JSON.stringify(l) === first) ? lines[0] : null; }
   const out = {};
@@ -129,7 +160,11 @@ export function fold(lines, aggregate, runs = []) {
   return out;
 }
 
-export function runCell(dir, spec, cell, env = process.env) {
+export function runCell(dir, spec, cell, env = process.env, host = null) {
+  const py0 = process.platform === "win32" ? "python" : "python3";
+  const here = host ?? { platform: `${process.platform} ${process.arch}`, runtime: spec.runtime === "node" ? process.version : String(spawnSync(py0, ["--version"], { encoding: "utf8" }).stdout ?? "").trim() };
+  const refused = envProblem(cell, spec, here.platform, here.runtime);
+  if (refused) return { id: cell.id, refused };   // checked before anything is installed or started
   const work = fs.mkdtempSync(path.join(os.tmpdir(), "cell-"));
   for (const f of fs.readdirSync(dir)) if (f !== "RESULT.md" && f !== "result.json") fs.copyFileSync(path.join(dir, f), path.join(work, f));
   const list = cell.packages === "-" ? [] : cell.packages.split(",");
@@ -151,7 +186,7 @@ export function runCell(dir, spec, cell, env = process.env) {
   const value = install.ok ? fold(runs.map((r) => r.line), spec.aggregate, runs) : null;
   const actual = spec.runtime === "node" ? process.version : String(spawnSync(py, ["--version"], { encoding: "utf8" }).stdout).trim();
   const executor = EXECUTOR.test(env.MATRIX_EXECUTOR ?? "") ? env.MATRIX_EXECUTOR : "local";
-  return { id: cell.id, executor, os: cell.os, version: cell.version, packages: cell.packages, param: cell.param, platform: `${process.platform} ${process.arch}`, os_release: os.release(), runtime: actual, install, runs, value };
+  return { id: cell.id, case_sha256: caseHash(dir), executor, os: cell.os, version: cell.version, packages: cell.packages, param: cell.param, platform: `${process.platform} ${process.arch}`, os_release: os.release(), runtime: actual, install, runs, value };
 }
 
 const cap = (s, n) => (String(s).length > n ? String(s).slice(0, n - 1) + "…" : String(s));
@@ -163,51 +198,86 @@ const tallyText = (v) => [...OUTCOMES.filter((c) => v.outcomes[c]).map((c) => (c
 
 /** Agreed outcome of the reviews of one thing: {outcome, n} when ≥ 1 reviewer; outcome is UNCERTAIN when they differ. */
 function reviewOf(list, executors) {
-  const by = new Map();
-  for (const r of list) if (EXECUTOR.test(r.reviewer ?? "") && OUTCOMES.includes(r.outcome) && !executors.includes(r.reviewer)) by.set(r.reviewer, r.outcome); // a review by the cell's own executor does not count
+  const by = new Map(), twoMinds = new Set();
+  for (const r of list) if (EXECUTOR.test(r.reviewer ?? "") && OUTCOMES.includes(r.outcome) && !executors.includes(r.reviewer)) { // a review by the cell's own executor does not count
+    if (by.has(r.reviewer) && by.get(r.reviewer) !== r.outcome) twoMinds.add(r.reviewer); by.set(r.reviewer, r.outcome); }
+  for (const r of twoMinds) by.delete(r); // a reviewer who handed in two different codes for the same thing has not reviewed it
   if (!by.size) return null;
   const codes = [...new Set(by.values())];
   return { outcome: codes.length === 1 ? codes[0] : "UNCERTAIN", n: by.size, agreed: codes.length === 1 };
 }
 
 /** One table entry from every cell file handed in for that cell (possibly by several executors) and its reviews. */
-export function merge(files, aggregate, reviews = []) {
+export function merge(files, aggregate, reviews = [], opts = {}) {
   const none = { value: null, executors: [], reproduced: 0, reviewed: 0 };
   if (!files.length) return { ...none, text: "not run" };
   const executors = [...new Set(files.map((f) => (EXECUTOR.test(f.executor ?? "") ? f.executor : "unknown")))], base = { ...none, executors };
   if (files.every((f) => f.install && f.install.ok === false)) return { ...base, text: "install failed" };
-  const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+  // A review counts only if it was written for these inputs and this very result (opts.bind, set by table()).
+  const bound = (r, thing) => !opts.bind || (r.case_sha256 === opts.caseHash && r.result_sha256 === resultHash(thing));
+  const runsOf = (f) => (Array.isArray(f.runs) ? f.runs : []).map((r) => ({ ...(isObj(r) ? r : {}), line: isObj(r?.line) ? r.line : null }));
   if (aggregate === "tally") {
-    // every run of every executor is one unit of work; a run's outcome can be replaced by reviewers who agree on it
+    // every run of every executor is one unit of work; reviewers who agree can replace the code of a run that ended cleanly
     const lines = [], runs = []; let reviewedRuns = 0, uncertain = 0;
-    for (const f of files) (Array.isArray(f.runs) ? f.runs : []).forEach((r, i) => {
-      let line = isObj(r?.line) ? { ...r.line } : null;
-      const rv = reviewOf(reviews.filter((x) => x.executor === f.executor && x.run === i), executors);
-      if (rv && (rv.n >= 2 || !rv.agreed)) { line = { ...(line ?? {}), outcome: rv.outcome }; if (rv.agreed) reviewedRuns++; else uncertain++; }
-      lines.push(line); runs.push(r ?? {});
+    for (const f of files) runsOf(f).forEach((r, i) => {
+      let line = r.line ? { ...r.line } : null;
+      if (runOk(r) && line) {   // a run that exited non-zero, timed out or printed nothing stays ERROR / INCOMPLETE: a review cannot cover a failure
+        const rv = reviewOf(reviews.filter((x) => x.executor === f.executor && x.run === i && bound(x, r.line)), executors);
+        const scriptFailed = ["ERROR", "INCOMPLETE"].includes(line.outcome);
+        if (rv && (rv.n >= 2 || !rv.agreed) && !(scriptFailed && rv.outcome === "PASS")) { line = { ...line, outcome: rv.outcome }; if (rv.agreed) reviewedRuns++; else uncertain++; }
+      }
+      lines.push(line); runs.push(r);
     });
     const v = fold(lines, "tally", runs);
     if (!v) return { ...base, text: "no runs" };
-    return { ...base, value: v, reproduced: executors.length >= 2 ? executors.length : 0, reviewed: reviewedRuns, text: tallyText(v) + (executors.length > 1 ? ` · ${executors.length} executors` : "") + (reviewedRuns ? ` · ${reviewedRuns} run${reviewedRuns > 1 ? "s" : ""} reviewed ✓` : "") + (uncertain ? ` · ${uncertain} disputed` : "") };
+    // pooled runs are more units of work, not a reproduction: no reproduced mark on tally cells
+    return { ...base, value: v, reproduced: 0, reviewed: reviewedRuns, text: tallyText(v) + (executors.length > 1 ? ` · ${executors.length} executors` : "") + (reviewedRuns ? ` · ${reviewedRuns} run${reviewedRuns > 1 ? "s" : ""} reviewed ✓` : "") + (uncertain ? ` · ${uncertain} disputed` : "") };
   }
-  const values = files.map((f) => (isObj(f.value) ? f.value : null));
+  // the value is worked out again from the runs in the file; a "value" field in a handed-in file is never taken on trust
+  const values = files.map((f) => (f.install && f.install.ok === false ? null : fold(runsOf(f).map((r) => r.line), aggregate, runsOf(f))));
   if (values.some((v) => v === null)) {
-    const runs = files.flatMap((f) => (Array.isArray(f.runs) ? f.runs : []));
-    const why = runs.some((r) => r?.timed_out) ? "timed out" : runs.length && runs.every((r) => r?.line == null) ? `no result line (exit ${md([...new Set(runs.map((r) => r?.exit))].join("/"))})` : "runs disagree";
+    const runs = files.flatMap(runsOf);
+    const badExit = [...new Set(runs.filter((r) => !runOk(r) && !r.timed_out).map((r) => r.exit))];
+    const why = runs.some((r) => r.timed_out) ? "timed out" : !runs.length ? "no runs" : runs.every((r) => r.line === null) ? `no result line (exit ${md(badExit.length ? badExit.join("/") : "0")})` : badExit.length ? `run failed (exit ${md(badExit.join("/"))})` : "runs disagree";
     return { ...base, text: why };
   }
   let v;
   if (aggregate === "exact") { if (!values.every((x) => JSON.stringify(x) === JSON.stringify(values[0]))) return { ...base, text: `executors disagree (${md(executors.join(", "))})` }; v = values[0]; }
   else { v = values.length === 1 ? values[0] : fold(values.map((x) => Object.fromEntries(Object.entries(x).filter(([k]) => !k.endsWith("_range")))), "median"); if (!v) return { ...base, text: `executors disagree (${md(executors.join(", "))})` }; }
   const reproduced = executors.length >= 2 ? executors.length : 0;
-  const rv = reviewOf(reviews.filter((x) => x.run === undefined), executors);
+  const rv = reviewOf(reviews.filter((x) => x.run === undefined && bound(x, v)), executors);
   let marks = reproduced ? ` · reproduced ✓${reproduced}` : "", reviewed = 0;
   if (rv) {
-    if (!rv.agreed) { v = { ...v, outcome: "UNCERTAIN" }; marks += ` · reviewers disagree (${rv.n})`; }
+    if (["ERROR", "INCOMPLETE"].includes(v.outcome) && rv.outcome === "PASS") marks += ` · review not applied: ${md(v.outcome)} cannot be reviewed into PASS`;
+    else if (!rv.agreed) { v = { ...v, outcome: "UNCERTAIN" }; marks += ` · reviewers disagree (${rv.n})`; }
     else if (rv.n >= 2) { reviewed = rv.n; marks += rv.outcome === v.outcome || !("outcome" in v) ? ` · reviewed ✓${rv.n}` : ` · reviewed ✓${rv.n}: was ${md(v.outcome)}`; v = { ...v, outcome: rv.outcome }; }
     else marks += " · 1 review (needs a second)";
   }
   return { ...base, value: v, reproduced, reviewed, text: fields(v) + marks };
+}
+
+/**
+ * Which handed-in files may be used for a cell. Returns the usable cell files and reviews, and counts of what was left out:
+ *   stale_inputs       made for another version of the case (script, fixture or case.json changed) or for another case
+ *   wrong_environment  the machine or the cell coordinates in the file do not match the cell
+ *   malformed          not the number of runs the case asks for, or no usable shape
+ *   duplicate          the same file handed in more than once (counted once)
+ *   conflicting        one executor handed in two different results for the same cell: neither is used
+ */
+export function admit(cell, spec, hash, files, reviews) {
+  const ignored = { stale_inputs: 0, wrong_environment: 0, malformed: 0, duplicate: 0, conflicting: 0 }, seen = new Set(), ok = [];
+  for (const f of files) {
+    const key = sha256(JSON.stringify(f)); if (seen.has(key)) { ignored.duplicate++; continue; } seen.add(key);
+    if (f.case_sha256 !== hash) { ignored.stale_inputs++; continue; }
+    if (f.os !== cell.os || f.version !== cell.version || f.packages !== cell.packages || (f.param ?? "") !== cell.param || envProblem(cell, spec, f.platform, f.runtime)) { ignored.wrong_environment++; continue; }
+    if (!isObj(f.install) || !Array.isArray(f.runs) || (f.install.ok !== false && f.runs.length !== spec.repeats)) { ignored.malformed++; continue; }
+    ok.push(f);
+  }
+  const perExecutor = new Map(); for (const f of ok) perExecutor.set(f.executor, [...(perExecutor.get(f.executor) ?? []), f]);
+  const usable = []; for (const list of perExecutor.values()) { if (list.length === 1) usable.push(list[0]); else ignored.conflicting += list.length; }
+  const rseen = new Set(), usableReviews = [];
+  for (const r of reviews) { const key = sha256(JSON.stringify(r)); if (rseen.has(key)) { ignored.duplicate++; continue; } rseen.add(key); if (r.case_sha256 !== hash) { ignored.stale_inputs++; continue; } usableReviews.push(r); }
+  return { files: usable, reviews: usableReviews, ignored };
 }
 
 /** Totals over every cell that carries outcome codes: one unit per exact cell, one per run for tally cells. */
@@ -236,14 +306,16 @@ export function table(dir, spec, cellsDirs, now = new Date()) {
     try { const c = JSON.parse(fs.readFileSync(p, "utf8")); if (typeof c.id !== "string" || !ids.has(c.id)) continue;
       const into = c.kind === "review" ? reviewsById : byId; into.set(c.id, [...(into.get(c.id) ?? []), c]); } catch {}
   }
-  const merged = new Map(want.map((c) => [c.id, merge(byId.get(c.id) ?? [], spec.aggregate, reviewsById.get(c.id) ?? [])]));
+  const hash = caseHash(dir), ignored = { stale_inputs: 0, wrong_environment: 0, malformed: 0, duplicate: 0, conflicting: 0 }, used = new Map();
+  const merged = new Map(want.map((c) => { const a = admit(c, spec, hash, byId.get(c.id) ?? [], reviewsById.get(c.id) ?? []); for (const k of Object.keys(ignored)) ignored[k] += a.ignored[k]; used.set(c.id, a.files); return [c.id, merge(a.files, spec.aggregate, a.reviews, { bind: true, caseHash: hash })]; }));
+  const left = Object.entries(ignored).filter(([, n]) => n > 0);
   const rt = spec.runtime === "node" ? "Node" : "Python";
   const cols = [...new Set(want.map((c) => `${c.os}|${c.version}`))], rowKey = (c) => `${c.packages}\u0000${c.param}`, rows = [...new Set(want.map(rowKey))];
   const oneSet = new Set(want.map((c) => c.packages)).size === 1 && want[0].packages !== "-" && spec.params.length > 0; // same packages in every cell: name them once, below the table
   const label = (k) => { const [p, param] = k.split("\u0000"); return [p === "-" || oneSet ? "" : md(p.split(",").join(" + ")), param ? "'" + md(param) + "'" : ""].filter(Boolean).join(" · ") || "(single case)"; };
   const done = [...merged.values()].filter((m) => m.value).length, executors = [...new Set([...merged.values()].flatMap((m) => m.executors))];
   const machineMap = new Map();
-  for (const c of [...byId.values()].flat()) { const k = `${md(String(c.os ?? "").replace("-latest", ""))} · ${rt} ${md(c.version ?? "")} (${md(EXECUTOR.test(c.executor ?? "") ? c.executor : "unknown")})`; machineMap.set(k, new Set([...(machineMap.get(k) ?? []), `${md(c.runtime ?? "?")} on ${md(String(c.platform ?? "?").replace(/^(\S+) \S+ (\S+)$/, "$1 $2"))}`])); }
+  for (const c of [...used.values()].flat()) { const k = `${md(String(c.os ?? "").replace("-latest", ""))} · ${rt} ${md(c.version ?? "")} (${md(EXECUTOR.test(c.executor ?? "") ? c.executor : "unknown")})`; machineMap.set(k, new Set([...(machineMap.get(k) ?? []), `${md(c.runtime ?? "?")} on ${md(String(c.platform ?? "?").replace(/^(\S+) \S+ (\S+)$/, "$1 $2"))}`])); }
   const machines = [...machineMap].map(([k, set]) => `- ${k}: ${[...set].join("; ")}`);
   const rule = spec.aggregate === "exact" ? `A cell has a value only when all ${spec.repeats} runs printed the same line.` : spec.aggregate === "median" ? `Numbers are the median of ${spec.repeats} runs; a second field ending in _range gives the lowest and highest run.` : `Each cell is ${spec.repeats} runs, counted by outcome code; cost is the sum over those runs.`;
   const sum = summarize([...merged.values()]);
@@ -256,6 +328,7 @@ export function table(dir, spec, cellsDirs, now = new Date()) {
     `| | ${cols.map((c) => { const [o, v] = c.split("|"); return `${o.replace("-latest", "")} · ${rt} ${v}`; }).join(" | ")} |`, `|${" --- |".repeat(cols.length + 1)}`,
     ...rows.map((k) => `| ${label(k)} | ${cols.map((c) => { const [o, v] = c.split("|"); return merged.get(want.find((x) => x.os === o && x.version === v && rowKey(x) === k).id).text; }).join(" | ")} |`), "",
     ...(oneSet ? [`Installed in every cell: ${want[0].packages.split(",").map(md).join(", ")}.`, ""] : []),
+    ...(left.length ? [`Files handed in but not used: ${left.map(([k, n]) => `${n} ${k.replace("_", " ")}`).join(", ")}. A file is used only if it was made from exactly these inputs, on the OS and runtime of its cell, with the full number of runs, once per executor.`, ""] : []),
     ...(marks ? ["**reproduced ✓n**: n different executors ran the cell and got the same result. **reviewed ✓n**: n reviewers who did not run the cell gave its result the same outcome code. The two are independent.", ""] : []),
     ...(sum ? ["## Totals", "",
       `| units of work | ${OUTCOMES.filter((c) => sum.outcomes[c]).join(" | ")} | pass rate |${"cost_usd" in sum ? " cost | cost per successful task |" : ""}`,
@@ -269,9 +342,26 @@ export function table(dir, spec, cellsDirs, now = new Date()) {
     "## Machines", "", ...machines, "",
   ].join("\n");
   fs.writeFileSync(path.join(dir, "RESULT.md"), out);
-  fs.writeFileSync(path.join(dir, "result.json"), JSON.stringify({ schema: "matrix-result/2", title: spec.title, kind: spec.kind, source: spec.source, measured: now.toISOString().slice(0, 10), aggregate: spec.aggregate, repeats: spec.repeats, summary: sum,
+  fs.writeFileSync(path.join(dir, "result.json"), JSON.stringify({ schema: "matrix-result/3", case_sha256: hash, ignored, title: spec.title, kind: spec.kind, source: spec.source, measured: now.toISOString().slice(0, 10), aggregate: spec.aggregate, repeats: spec.repeats, summary: sum,
     cells: want.map((c) => { const m = merged.get(c.id); return { id: c.id, os: c.os, version: c.version, packages: c.packages, param: c.param, value: m.value, executors: m.executors, reproduced: m.reproduced, reviewed: m.reviewed }; }) }, null, 2) + "\n");
-  return { done, total: want.length };
+  return { done, total: want.length, ignored };
+}
+
+/** A review file for one cell file: bound to the case inputs and to the exact result it is about. */
+export function makeReview(dir, spec, cellFile, reviewer, outcome, run) {
+  if (!EXECUTOR.test(reviewer ?? "")) throw new Error("reviewer: a short lower-case name");
+  if (!OUTCOMES.includes(outcome)) throw new Error(`outcome: one of ${OUTCOMES.join(", ")}`);
+  if (cellFile.case_sha256 !== caseHash(dir)) throw new Error("this cell file was made for other inputs than the case folder holds now");
+  if (reviewer === cellFile.executor) throw new Error("the executor of a cell cannot review it");
+  const runs = (Array.isArray(cellFile.runs) ? cellFile.runs : []).map((r) => ({ ...r, line: isObj(r?.line) ? r.line : null }));
+  if (spec.aggregate === "tally") {
+    if (!Number.isInteger(run) || !runs[run]) throw new Error("tally cells are reviewed one run at a time: give the run number (0-based)");
+    if (!runOk(runs[run]) || !runs[run].line) throw new Error("that run did not end cleanly; it stays ERROR / INCOMPLETE and cannot be reviewed");
+    return { kind: "review", id: cellFile.id, reviewer, outcome, executor: cellFile.executor, run, case_sha256: cellFile.case_sha256, result_sha256: resultHash(runs[run].line) };
+  }
+  const v = fold(runs.map((r) => r.line), spec.aggregate, runs);
+  if (!v) throw new Error("this cell has no value to review");
+  return { kind: "review", id: cellFile.id, reviewer, outcome, case_sha256: cellFile.case_sha256, result_sha256: resultHash(v) };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -284,8 +374,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   else if (cmd === "cell") {
     const cell = plan(spec).find((c) => c.id === a);
     if (!cell || !b) { console.error(`no cell "${a}" in this case; ids: ${plan(spec).map((c) => c.id).join(" ")}`); process.exit(2); }
-    const r = runCell(dir, spec, cell); fs.writeFileSync(b, JSON.stringify(r, null, 2) + "\n");
+    const r = runCell(dir, spec, cell);
+    if (r.refused) { console.error(`not run: ${r.refused}. Nothing was installed or started, and no cell file was written.`); process.exit(3); }
+    fs.writeFileSync(b, JSON.stringify(r, null, 2) + "\n");
     console.log(r.value ? `value: ${JSON.stringify(r.value)}` : `no value (${r.install.ok ? "runs differ, failed or printed no JSON line" : "install failed: " + r.install.note})`);
   } else if (cmd === "table") { const r = table(dir, spec, process.argv.slice(4)); console.log(`${r.done}/${r.total} cells have a value; wrote RESULT.md and result.json`); }
+  else if (cmd === "review") {
+    const [file, reviewer, outcome, run] = process.argv.slice(4);
+    try { const rv = makeReview(dir, spec, JSON.parse(fs.readFileSync(file, "utf8")), reviewer, outcome, run === undefined ? undefined : Number(run)); const out = `review-${rv.id}-${reviewer}${run === undefined ? "" : "-run" + run}.json`; fs.writeFileSync(out, JSON.stringify(rv, null, 2) + "\n"); console.log(`wrote ${out}`); }
+    catch (e) { console.error(`review: ${e.message}`); process.exit(1); }
+  }
   else { console.error(`unknown command ${cmd}`); process.exit(2); }
 }
