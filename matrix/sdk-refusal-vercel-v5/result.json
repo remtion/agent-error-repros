@@ -1,0 +1,208 @@
+{
+  "schema": "matrix-result/3",
+  "case_sha256": "4927b8e454535433ca952d68f2febba2229ed93ed0b46cad4d96197edefced9d",
+  "ignored": {
+    "stale_inputs": 0,
+    "wrong_environment": 0,
+    "malformed": 0,
+    "duplicate": 0,
+    "conflicting": 0
+  },
+  "title": "Vercel AI SDK 5 (ai + @ai-sdk/anthropic): refusal, empty, broken stream, fallback and 429 (mock)",
+  "kind": "check",
+  "source": "own",
+  "measured": "2026-12-21",
+  "aggregate": "exact",
+  "repeats": 3,
+  "summary": null,
+  "cells": [
+    {
+      "id": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p0",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "ai@5.0.301,@ai-sdk/anthropic@2.0.117",
+      "param": "http_200_refusal",
+      "value": {
+        "target": "ai@5.0.301 + @ai-sdk/anthropic@2.0.117",
+        "scenario": "http_200_refusal",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": "content-filter",
+          "raw_stop_reason": "refusal",
+          "category": "frontier_llm",
+          "refusal_signal": true,
+          "text_len": 0,
+          "usage_in": 412,
+          "usage_out": 0
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p1",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "ai@5.0.301,@ai-sdk/anthropic@2.0.117",
+      "param": "empty_response",
+      "value": {
+        "target": "ai@5.0.301 + @ai-sdk/anthropic@2.0.117",
+        "scenario": "empty_response",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "finish_reason": "stop",
+          "text_len": 0,
+          "usage_in": 128,
+          "usage_out": 0,
+          "usage_total": 128
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p2",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "ai@5.0.301,@ai-sdk/anthropic@2.0.117",
+      "param": "stream_interrupted",
+      "value": {
+        "target": "ai@5.0.301 + @ai-sdk/anthropic@2.0.117",
+        "scenario": "stream_interrupted",
+        "throws": true,
+        "error": "AI_APICallError",
+        "error_status": 200,
+        "error_code": null,
+        "silent_success": false,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "partial_len": 7,
+          "chunks": 4,
+          "terminal_event": false,
+          "cause": "TypeError"
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p3",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "ai@5.0.301,@ai-sdk/anthropic@2.0.117",
+      "param": "official_fallback",
+      "value": {
+        "target": "ai@5.0.301 + @ai-sdk/anthropic@2.0.117",
+        "scenario": "official_fallback",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": true,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "model": "claude-fable-5",
+          "served_model_preserved": true,
+          "iterations": 2,
+          "iteration_types": "message+fallback_message",
+          "text_len": 16
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p4",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "ai@5.0.301,@ai-sdk/anthropic@2.0.117",
+      "param": "usage_billing_fields",
+      "value": {
+        "target": "ai@5.0.301 + @ai-sdk/anthropic@2.0.117",
+        "scenario": "usage_billing_fields",
+        "throws": false,
+        "error": null,
+        "error_status": null,
+        "error_code": null,
+        "silent_success": null,
+        "http": "200",
+        "requests": 1,
+        "signal": {
+          "model": "claude-mythos-5",
+          "usage_in": 100,
+          "usage_out": 50,
+          "usage_total": 150,
+          "usage_cache_read": 800,
+          "usage_cache_write": null,
+          "usage_reasoning": null,
+          "raw_cache_write": 200,
+          "raw_thinking": 10
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    },
+    {
+      "id": "ubuntu_22_ai-5.0.301_-ai-sdk-anthropic-2.0.117_p5",
+      "os": "ubuntu-latest",
+      "version": "22",
+      "packages": "ai@5.0.301,@ai-sdk/anthropic@2.0.117",
+      "param": "rate_limit_429",
+      "value": {
+        "target": "ai@5.0.301 + @ai-sdk/anthropic@2.0.117",
+        "scenario": "rate_limit_429",
+        "throws": true,
+        "error": "AI_RetryError",
+        "error_status": 429,
+        "error_code": null,
+        "silent_success": false,
+        "http": "429",
+        "requests": 3,
+        "signal": {
+          "retry_after_seconds": 1,
+          "gaps_ge_900ms": [
+            true,
+            true
+          ],
+          "waited_ge_900ms": true,
+          "retry_count_header_seq": null,
+          "retry_groups": null
+        }
+      },
+      "executors": [
+        "github-actions"
+      ],
+      "reproduced": 0,
+      "reviewed": 0
+    }
+  ]
+}
