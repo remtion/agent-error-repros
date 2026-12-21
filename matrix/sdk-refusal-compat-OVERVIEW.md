@@ -11,6 +11,8 @@ Three matrix cases, 36 cells in total, executed by the `matrix` GitHub Actions w
 | [`sdk-refusal-openai`](sdk-refusal-openai/) | `openai` 4.104.0, 7.80.0 | 12 | [RESULT.md](sdk-refusal-openai/RESULT.md) |
 | [`sdk-refusal-langchain`](sdk-refusal-langchain/) | `@langchain/anthropic` 0.3.20, 1.6.10 | 12 | [RESULT.md](sdk-refusal-langchain/RESULT.md) |
 
+Round 2 (Vercel AI SDK, LiteLLM, Google GenAI SDK, 36 more cells): [sdk-refusal-compat-v02-OVERVIEW.md](sdk-refusal-compat-v02-OVERVIEW.md).
+
 The `RESULT.md` and `result.json` files in each folder are written by the workflow run itself. The workflow is started by hand only: Actions → **matrix** → *Run workflow* with `case=sdk-refusal-anthropic` (or `-openai`, `-langchain`) and `commit=true`.
 
 ## One-line answer

@@ -1,0 +1,34 @@
+{
+  "title": "Vercel AI SDK 5 (ai + @ai-sdk/anthropic): refusal, empty, broken stream, fallback and 429 (mock)",
+  "question": "Across documented mock Anthropic responses (refusal, empty, interrupted stream, server-side fallback, usage fields, 429), does ai@5.0.301 + @ai-sdk/anthropic@2.0.117 throw or return silently, and which refusal, fallback and usage signals survive?",
+  "kind": "check",
+  "source": "own",
+  "runtime": "node",
+  "versions": [
+    "22"
+  ],
+  "os": [
+    "ubuntu-latest"
+  ],
+  "script": "probe.mjs",
+  "packages": {
+    "ai": [
+      "5.0.301"
+    ],
+    "@ai-sdk/anthropic": [
+      "2.0.117"
+    ]
+  },
+  "params": [
+    "http_200_refusal",
+    "empty_response",
+    "stream_interrupted",
+    "official_fallback",
+    "usage_billing_fields",
+    "rate_limit_429"
+  ],
+  "aggregate": "exact",
+  "repeats": 3,
+  "timeout_s": 90,
+  "reviewed_by": "remtion"
+}

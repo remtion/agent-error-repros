@@ -1,0 +1,38 @@
+{
+  "title": "LiteLLM: refusal, empty, broken stream, fallback and 429 responses (mock)",
+  "question": "Across documented mock OpenAI-format responses, do litellm 1.74.15 and 1.114.2 throw or return silently, does message.refusal survive, and how many HTTP requests do retries send (per-request headers)?",
+  "kind": "check",
+  "source": "own",
+  "runtime": "python",
+  "versions": [
+    "3.12"
+  ],
+  "os": [
+    "ubuntu-latest"
+  ],
+  "script": "probe.py",
+  "packages": {
+    "litellm": [
+      "1.74.15",
+      "1.114.2"
+    ],
+    "openai": [
+      "3.74.1"
+    ],
+    "tenacity": [
+      "9.2.1"
+    ]
+  },
+  "params": [
+    "http_200_refusal",
+    "empty_response",
+    "stream_interrupted",
+    "official_fallback",
+    "usage_billing_fields",
+    "rate_limit_429"
+  ],
+  "aggregate": "exact",
+  "repeats": 3,
+  "timeout_s": 180,
+  "reviewed_by": "remtion"
+}

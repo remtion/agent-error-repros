@@ -1,0 +1,32 @@
+{
+  "title": "Google GenAI SDK (@google/genai): refusal, empty, broken stream, fallback and 429 (mock)",
+  "question": "Across documented mock Gemini responses (SAFETY block, empty, interrupted stream, served model version, usage fields, 429), which @google/genai versions throw vs return silently, and do they preserve safety, fallback and usage signals?",
+  "kind": "check",
+  "source": "own",
+  "runtime": "node",
+  "versions": [
+    "22"
+  ],
+  "os": [
+    "ubuntu-latest"
+  ],
+  "script": "probe.mjs",
+  "packages": {
+    "@google/genai": [
+      "0.8.0",
+      "3.12.0"
+    ]
+  },
+  "params": [
+    "http_200_refusal",
+    "empty_response",
+    "stream_interrupted",
+    "official_fallback",
+    "usage_billing_fields",
+    "rate_limit_429"
+  ],
+  "aggregate": "exact",
+  "repeats": 3,
+  "timeout_s": 90,
+  "reviewed_by": "remtion"
+}
