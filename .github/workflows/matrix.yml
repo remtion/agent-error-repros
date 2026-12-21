@@ -113,6 +113,7 @@ jobs:
           node scripts/matrix.mjs table "matrix/$CASE" cells "handed-in/$CASE"
           cat "matrix/$CASE/RESULT.md" >> "$GITHUB_STEP_SUMMARY"
           node scripts/pages.mjs   # the static pages under docs/ are rebuilt from the result files
+          node scripts/stack-data.mjs || echo "::warning::docs/stack-check.json was not updated: a sentence in scripts/stack-data.mjs no longer matches the results"
       - uses: actions/upload-artifact@v4
         with:
           name: result
