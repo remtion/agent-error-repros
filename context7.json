@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Agent error repros: errors coding agents hit, with reproduced fixes",
+  "description": "Errors that AI coding agents hit with MCP servers, Node, npm, CI, SQLite and Cloudflare D1/Workers: the error text, cause, a check, the fix, and evidence. Most entries were reproduced (failure first, then the fix) on a stated environment and date; the rest come from vendor documentation and say so. Also measured limits, short recipes, config checks and dated change notes for the same stack.",
+  "folders": ["docs/agent-kit"],
+  "excludeFolders": ["docs/agent-kit/errors/repro"],
+  "rules": [
+    "Each entry states its evidence. `reproduced` or `measured` means the failure and the fix were run on the listed environment and date. `documented` or `vendor_*` means it was taken from vendor documentation and not run. Say which kind you are relying on.",
+    "Entries name the versions and the date they were checked on. Newer versions were not checked; verify before assuming the behaviour still holds.",
+    "`symptom` is one example of the error text and `match` lists patterns for it. Compare the user's actual error with both before applying a fix.",
+    "No entry says how often an error occurs. Do not infer frequency from this data."
+  ]
+}
