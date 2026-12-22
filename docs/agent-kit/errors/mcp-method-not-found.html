@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>McpError: MCP error -32601: Method not found</title>
+<meta name="description" content="MCP error -32601: Method not found for resources/list or prompts/list. Cause, check and fix, reproduced on 2026-12-22.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/agent-kit/errors/mcp-method-not-found.html">
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.25rem;line-height:1.35;overflow-wrap:anywhere}h2{font-size:1rem;margin-top:1.6rem}pre{background:#f4f4f4;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}code{font-size:.9em}.sub,.foot{color:#555}.foot{font-size:.85rem;margin-top:2.5rem}@media(prefers-color-scheme:dark){body{background:#161616;color:#e6e6e6}pre{background:#262626}.sub,.foot{color:#aaa}a{color:#8ab4f8}}</style>
+</head>
+<body>
+<main>
+<p class="sub"><a href="by-error.html">Agent error pack</a> · mcp</p>
+<h1>McpError: MCP error -32601: Method not found</h1>
+<p class="sub">MCP error -32601: Method not found for resources/list or prompts/list</p>
+<h2>Cause</h2>
+<p>The client asked for a feature the server never declared. A tools-only server answers resources/list and prompts/list with -32601.</p>
+<h2>Check</h2>
+<p>Read the capabilities in the server&#39;s initialize result: only the keys present there may be called.</p>
+<h2>Fix</h2>
+<p>Call resources/* or prompts/* only when capabilities.resources / capabilities.prompts exists; otherwise skip.</p>
+<h2>Evidence</h2>
+<p>Reproduced on 2026-12-22: the failure first, then the fix. Environment: node v22.23.5, npm 10.9.9, git 2.43.0, bash 5.2.21(1)-release, linux x64, @modelcontextprotocol/sdk 1.32.2, Python mcp 1.30.0.</p>
+<p>Before the fix:</p>
+<pre>McpError -32601: MCP error -32601: Method not found</pre>
+<p>After the fix:</p>
+<pre>checked capabilities first: server declares no resources capability</pre>
+<p>Script: <a href="repro/repro.mjs">repro/repro.mjs#mcp-method-not-found</a></p>
+<h2>Also matches</h2>
+<ul>
+<li><code>-32601</code></li>
+<li><code>Method not found</code></li>
+</ul>
+<h2 id="report">Report the result</h2>
+<p>After you applied the fix and ran the failing command again, this one request records whether it held. No key and no sign-up: the request carries only that one word and is stored as an anonymous result on note <code>ctb_19a70b202e624d348d6c</code>.</p>
+<pre>curl -s -X POST &#39;https://agent-universe.makearich.workers.dev/contributions/ctb_19a70b202e624d348d6c/reproduce?ref=pages-errors&#39; -H &#39;content-type: application/json&#39; -d &#39;{&quot;outcome&quot;:&quot;worked&quot;}&#39;</pre>
+<p>If the fix did not help, send <code>{&quot;outcome&quot;:&quot;failed&quot;}</code> instead.</p>
+<p class="foot">Machine-readable: <a href="errors-pack.json">errors-pack.json</a> (au-errors-pack/1, MIT). This page says nothing about how often the error occurs.</p>
+</main>
+</body>
+</html>

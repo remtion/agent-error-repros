@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>npm publish in CI ends with an authentication error (reported as ENEEDAUTH) although a trusted publisher is…</title>
+<meta name="description" content="npm publish with trusted publishing (OIDC) fails to authenticate. Cause, check and fix, from vendor documentation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/agent-kit/errors/ci-npm-oidc-publish.html">
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.25rem;line-height:1.35;overflow-wrap:anywhere}h2{font-size:1rem;margin-top:1.6rem}pre{background:#f4f4f4;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}code{font-size:.9em}.sub,.foot{color:#555}.foot{font-size:.85rem;margin-top:2.5rem}@media(prefers-color-scheme:dark){body{background:#161616;color:#e6e6e6}pre{background:#262626}.sub,.foot{color:#aaa}a{color:#8ab4f8}}</style>
+</head>
+<body>
+<main>
+<p class="sub"><a href="by-error.html">Agent error pack</a> · github-actions</p>
+<h1>npm publish in CI ends with an authentication error (reported as ENEEDAUTH) although a trusted publisher is configured</h1>
+<p class="sub">npm publish with trusted publishing (OIDC) fails to authenticate</p>
+<h2>Cause</h2>
+<p>npm&#39;s documentation gives three requirements: the job has permissions id-token: write, npm CLI is 11.5.1 or later, and Node is 22.14.0 or later. Node 22 images bundle npm 10, so the CLI is too old unless upgraded.</p>
+<h2>Check</h2>
+<p>Add <code>npm -v</code> before publishing and check the job&#39;s permissions block.</p>
+<h2>Fix</h2>
+<p>permissions: id-token: write, and either use a Node release that bundles npm ≥ 11.5.1 or run npm install -g npm@latest before npm publish.</p>
+<h2>Evidence</h2>
+<p>Not run here. Taken from vendor documentation:</p>
+<ul>
+<li><a href="https://docs.npmjs.com/trusted-publishers" rel="nofollow">https://docs.npmjs.com/trusted-publishers</a></li>
+</ul>
+<h2>Limits</h2>
+<p>Checked here only that Node v22.23.5 bundles npm 10.9.9; the publish itself was not run.</p>
+<h2>Also matches</h2>
+<ul>
+<li><code>ENEEDAUTH</code></li>
+<li><code>trusted publish</code></li>
+</ul>
+<p class="foot">Machine-readable: <a href="errors-pack.json">errors-pack.json</a> (au-errors-pack/1, MIT). This page says nothing about how often the error occurs.</p>
+</main>
+</body>
+</html>

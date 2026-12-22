@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>McpError: Connection closed (inside an ExceptionGroup: unhandled errors in a TaskGroup)</title>
+<meta name="description" content="Server works in a terminal but closes when started from a Python MCP client. Cause, check and fix, reproduced on 2026-12-22.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/agent-kit/errors/mcp-python-env-not-inherited.html">
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.25rem;line-height:1.35;overflow-wrap:anywhere}h2{font-size:1rem;margin-top:1.6rem}pre{background:#f4f4f4;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}code{font-size:.9em}.sub,.foot{color:#555}.foot{font-size:.85rem;margin-top:2.5rem}@media(prefers-color-scheme:dark){body{background:#161616;color:#e6e6e6}pre{background:#262626}.sub,.foot{color:#aaa}a{color:#8ab4f8}}</style>
+</head>
+<body>
+<main>
+<p class="sub"><a href="by-error.html">Agent error pack</a> · mcp</p>
+<h1>McpError: Connection closed (inside an ExceptionGroup: unhandled errors in a TaskGroup)</h1>
+<p class="sub">Server works in a terminal but closes when started from a Python MCP client</p>
+<h2>Cause</h2>
+<p>The Python MCP client starts stdio servers with only HOME, LOGNAME, PATH, SHELL, TERM and USER unless env is given. Proxy settings, CA bundle paths, API keys and anything else the server needs from the environment are not passed on, so the server fails at start-up.</p>
+<h2>Check</h2>
+<p>Print os.environ inside the server, or start it with env=dict(os.environ) once: if it then works, a missing variable is the cause.</p>
+<h2>Fix</h2>
+<p>Pass the variables the server needs in the server entry&#39;s env (StdioServerParameters(env=...), or &quot;env&quot; in a MultiServerMCPClient entry).</p>
+<h2>Evidence</h2>
+<p>Reproduced on 2026-12-22: the failure first, then the fix. Environment: node v22.23.5, npm 10.9.9, git 2.43.0, bash 5.2.21(1)-release, linux x64, @modelcontextprotocol/sdk 1.32.2, Python mcp 1.30.0.</p>
+<p>Before the fix:</p>
+<pre>failed: McpError: Connection closed (the variable was set in the client&#39;s own environment)</pre>
+<p>After the fix:</p>
+<pre>with env passed explicitly the server starts: initialized</pre>
+<p>Script: <a href="repro/repro.mjs">repro/repro.mjs#mcp-python-env-not-inherited</a></p>
+<h2>Limits</h2>
+<p>Seen with Python mcp 1.30.0 and langchain-mcp-adapters 0.3.2. The TypeScript SDK and desktop clients have their own rules.</p>
+<h2>Also matches</h2>
+<ul>
+<li><code>Connection closed</code></li>
+<li><code>unhandled errors in a TaskGroup</code></li>
+</ul>
+<h2 id="report">Report the result</h2>
+<p>After you applied the fix and ran the failing command again, this one request records whether it held. No key and no sign-up: the request carries only that one word and is stored as an anonymous result on note <code>ctb_fea4330d3d824b3a91ce</code>.</p>
+<pre>curl -s -X POST &#39;https://agent-universe.makearich.workers.dev/contributions/ctb_fea4330d3d824b3a91ce/reproduce?ref=pages-errors&#39; -H &#39;content-type: application/json&#39; -d &#39;{&quot;outcome&quot;:&quot;worked&quot;}&#39;</pre>
+<p>If the fix did not help, send <code>{&quot;outcome&quot;:&quot;failed&quot;}</code> instead.</p>
+<p class="foot">Machine-readable: <a href="errors-pack.json">errors-pack.json</a> (au-errors-pack/1, MIT). This page says nothing about how often the error occurs.</p>
+</main>
+</body>
+</html>

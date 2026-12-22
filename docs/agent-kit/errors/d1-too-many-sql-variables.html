@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D1_ERROR: too many SQL variables at offset N: SQLITE_ERROR</title>
+<meta name="description" content="D1_ERROR: too many SQL variables. Cause, check and fix, from vendor documentation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/agent-kit/errors/d1-too-many-sql-variables.html">
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.25rem;line-height:1.35;overflow-wrap:anywhere}h2{font-size:1rem;margin-top:1.6rem}pre{background:#f4f4f4;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}code{font-size:.9em}.sub,.foot{color:#555}.foot{font-size:.85rem;margin-top:2.5rem}@media(prefers-color-scheme:dark){body{background:#161616;color:#e6e6e6}pre{background:#262626}.sub,.foot{color:#aaa}a{color:#8ab4f8}}</style>
+</head>
+<body>
+<main>
+<p class="sub"><a href="by-error.html">Agent error pack</a> · cloudflare</p>
+<h1>D1_ERROR: too many SQL variables at offset N: SQLITE_ERROR</h1>
+<p class="sub">D1_ERROR: too many SQL variables</p>
+<h2>Cause</h2>
+<p>D1 allows at most 100 bound parameters in one statement. A bulk INSERT or an IN (...) list built from an array passes it quickly (10 columns × 11 rows).</p>
+<h2>Check</h2>
+<p>Count the ? placeholders in the failing statement.</p>
+<h2>Fix</h2>
+<p>Split into statements of at most 100 parameters (rows per statement = floor(100 / columns)) and send them with db.batch().</p>
+<h2>Evidence</h2>
+<p>Not run here. Taken from vendor documentation:</p>
+<ul>
+<li><a href="https://developers.cloudflare.com/d1/platform/limits/" rel="nofollow">https://developers.cloudflare.com/d1/platform/limits/</a></li>
+</ul>
+<h2>Also matches</h2>
+<ul>
+<li><code>too many SQL variables</code></li>
+</ul>
+<p class="foot">Machine-readable: <a href="errors-pack.json">errors-pack.json</a> (au-errors-pack/1, MIT). This page says nothing about how often the error occurs.</p>
+</main>
+</body>
+</html>

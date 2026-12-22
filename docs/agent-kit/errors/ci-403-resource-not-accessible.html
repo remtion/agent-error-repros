@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HttpError: Resource not accessible by integration (HTTP 403)</title>
+<meta name="description" content="403 Resource not accessible by integration. Cause, check and fix, from vendor documentation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/agent-kit/errors/ci-403-resource-not-accessible.html">
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.25rem;line-height:1.35;overflow-wrap:anywhere}h2{font-size:1rem;margin-top:1.6rem}pre{background:#f4f4f4;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}code{font-size:.9em}.sub,.foot{color:#555}.foot{font-size:.85rem;margin-top:2.5rem}@media(prefers-color-scheme:dark){body{background:#161616;color:#e6e6e6}pre{background:#262626}.sub,.foot{color:#aaa}a{color:#8ab4f8}}</style>
+</head>
+<body>
+<main>
+<p class="sub"><a href="by-error.html">Agent error pack</a> · github-actions</p>
+<h1>HttpError: Resource not accessible by integration (HTTP 403)</h1>
+<p class="sub">403 Resource not accessible by integration</p>
+<h2>Cause</h2>
+<p>The workflow&#39;s GITHUB_TOKEN lacks the permission the API call needs. The default can be read-only, and on pull requests from forks it is read-only regardless of the workflow.</p>
+<h2>Check</h2>
+<p>The &#39;GITHUB_TOKEN Permissions&#39; group at the start of the job log lists what the token has.</p>
+<h2>Fix</h2>
+<p>Declare what the job needs, for example permissions: { contents: write, pull-requests: write }. For fork pull requests, move the write into a separate workflow that runs with the base repository&#39;s rights.</p>
+<h2>Evidence</h2>
+<p>Not run here. Taken from vendor documentation:</p>
+<ul>
+<li><a href="https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#permissions" rel="nofollow">https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#permissions</a></li>
+</ul>
+<h2>Also matches</h2>
+<ul>
+<li><code>Resource not accessible by integration</code></li>
+</ul>
+<p class="foot">Machine-readable: <a href="errors-pack.json">errors-pack.json</a> (au-errors-pack/1, MIT). This page says nothing about how often the error occurs.</p>
+</main>
+</body>
+</html>

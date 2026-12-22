@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error 1101: Worker threw exception — or — Error 1102: Worker exceeded resource limits</title>
+<meta name="description" content="Cloudflare error page 1101 or 1102 from a Worker. Cause, check and fix, from vendor documentation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/agent-kit/errors/workers-1101-1102.html">
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.25rem;line-height:1.35;overflow-wrap:anywhere}h2{font-size:1rem;margin-top:1.6rem}pre{background:#f4f4f4;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}code{font-size:.9em}.sub,.foot{color:#555}.foot{font-size:.85rem;margin-top:2.5rem}@media(prefers-color-scheme:dark){body{background:#161616;color:#e6e6e6}pre{background:#262626}.sub,.foot{color:#aaa}a{color:#8ab4f8}}</style>
+</head>
+<body>
+<main>
+<p class="sub"><a href="by-error.html">Agent error pack</a> · cloudflare</p>
+<h1>Error 1101: Worker threw exception — or — Error 1102: Worker exceeded resource limits</h1>
+<p class="sub">Cloudflare error page 1101 or 1102 from a Worker</p>
+<h2>Cause</h2>
+<p>1101: the Worker threw a JavaScript exception that nothing caught (including errors while loading top-level code). 1102: it went over its CPU time or memory limit.</p>
+<h2>Check</h2>
+<p>wrangler tail (or the Worker&#39;s logs in the dashboard) shows the exception for 1101 and the exceededCpu / exceededMemory outcome for 1102.</p>
+<h2>Fix</h2>
+<p>1101: fix the exception and wrap the handler so errors return a response. 1102: move heavy work out of the request path or reduce what is held in memory.</p>
+<h2>Evidence</h2>
+<p>Not run here. Taken from vendor documentation:</p>
+<ul>
+<li><a href="https://developers.cloudflare.com/workers/observability/errors/" rel="nofollow">https://developers.cloudflare.com/workers/observability/errors/</a></li>
+</ul>
+<h2>Also matches</h2>
+<ul>
+<li><code>\b1101\b</code></li>
+<li><code>\b1102\b</code></li>
+<li><code>Worker threw exception</code></li>
+<li><code>exceeded resource limits</code></li>
+</ul>
+<p class="foot">Machine-readable: <a href="errors-pack.json">errors-pack.json</a> (au-errors-pack/1, MIT). This page says nothing about how often the error occurs.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent error pack: 25 errors by their error text</title>
+<meta name="description" content="25 errors agents hit with MCP servers, Node, npm, CI and D1: error text, cause, check, fix and evidence for each.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/agent-kit/errors/by-error.html">
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}h1{font-size:1.25rem;line-height:1.35;overflow-wrap:anywhere}h2{font-size:1rem;margin-top:1.6rem}pre{background:#f4f4f4;padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}code{font-size:.9em}.sub,.foot{color:#555}.foot{font-size:.85rem;margin-top:2.5rem}@media(prefers-color-scheme:dark){body{background:#161616;color:#e6e6e6}pre{background:#262626}.sub,.foot{color:#aaa}a{color:#8ab4f8}}</style>
+</head>
+<body>
+<main>
+<h1>Agent error pack, by error text</h1>
+<p class="sub">25 errors. 20 were reproduced on 2026-12-22; the rest come from vendor documentation and say so.</p>
+<h2>mcp</h2>
+<ul>
+<li><a href="mcp-stdout-noise.html">SyntaxError: Unexpected token &#39;S&#39;, &quot;Server sta&quot;... is not valid JSON</a></li>
+<li><a href="mcp-connection-closed.html">McpError: MCP error -32000: Connection closed</a></li>
+<li><a href="mcp-request-timeout.html">McpError: MCP error -32001: Request timed out</a></li>
+<li><a href="mcp-method-not-found.html">McpError: MCP error -32601: Method not found</a></li>
+<li><a href="mcp-tool-error-in-result.html">tools/call returns normally with { isError: true, content: [{ type: &quot;text&quot;, text: &quot;Error: ...&quot; }] }</a></li>
+<li><a href="mcp-spawn-enoent.html">Error: spawn npx ENOENT</a></li>
+<li><a href="mcp-python-env-not-inherited.html">McpError: Connection closed (inside an ExceptionGroup: unhandled errors in a TaskGroup)</a></li>
+</ul>
+<h2>cli</h2>
+<ul>
+<li><a href="node-pipe-truncated.html">A Node script&#39;s output is complete in a terminal but stops at 65536 bytes when piped or captured</a></li>
+<li><a href="node-esm-missing-extension.html">Error [ERR_MODULE_NOT_FOUND]: Cannot find module &#39;/path/util&#39; imported from /path/main.mjs</a></li>
+<li><a href="node-fetch-failed-cause.html">TypeError: fetch failed</a></li>
+<li><a href="json-config-not-strict.html">Expected double-quoted property name in JSON at position 36 (line 1 column 37) — or — Unexpected token &#39;\ufeff&#39; ... is not valid JSON</a></li>
+<li><a href="shell-exit-126-127.html">Permission denied (exit 126) — or — command not found (exit 127)</a></li>
+</ul>
+<h2>npm</h2>
+<ul>
+<li><a href="npm-ci-lock-out-of-sync.html">npm error code EUSAGE — `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync</a></li>
+<li><a href="npm-e404.html">npm error code E404 — 404 Not Found - GET https://registry.npmjs.org/&lt;name&gt; - Not found</a></li>
+<li><a href="npm-eresolve.html">npm error code ERESOLVE — ERESOLVE unable to resolve dependency tree — Found: react@17.0.2</a></li>
+<li><a href="npm-ebadengine.html">npm warn EBADENGINE Unsupported engine { package: &#39;&lt;name&gt;&#39;, required: { node: &#39;&gt;=NN&#39; }, current: { node: &#39;vMM&#39; } }</a></li>
+<li><a href="npm-bin-no-shebang.html">node_modules/.bin/&lt;cmd&gt;: 1: Syntax error: word unexpected (expecting &quot;)&quot;)</a></li>
+</ul>
+<h2>github-actions</h2>
+<ul>
+<li><a href="ci-pipe-hides-failure.html">The job is green, but `cmd | tee log` (or `| grep`, `| head`) had a failing first command</a></li>
+<li><a href="ci-shallow-clone-describe.html">fatal: No names found, cannot describe anything.</a></li>
+<li><a href="ci-403-resource-not-accessible.html">HttpError: Resource not accessible by integration (HTTP 403)</a></li>
+<li><a href="ci-npm-oidc-publish.html">npm publish in CI ends with an authentication error (reported as ENEEDAUTH) although a trusted publisher is configured</a></li>
+</ul>
+<h2>cloudflare</h2>
+<ul>
+<li><a href="d1-too-many-sql-variables.html">D1_ERROR: too many SQL variables at offset N: SQLITE_ERROR</a></li>
+<li><a href="d1-no-such-table.html">D1_ERROR: no such table: &lt;name&gt;</a></li>
+<li><a href="sqlite-duplicate-column.html">duplicate column name: &lt;column&gt;</a></li>
+<li><a href="workers-1101-1102.html">Error 1101: Worker threw exception — or — Error 1102: Worker exceeded resource limits</a></li>
+</ul>
+<p class="foot">Machine-readable: <a href="errors-pack.json">errors-pack.json</a> · <a href="errors-pack.jsonl">errors-pack.jsonl</a> (au-errors-pack/1, MIT).</p>
+</main>
+</body>
+</html>
