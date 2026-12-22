@@ -180,6 +180,7 @@ ${pages.filter(([f]) => f !== "index.html").map(([f, html]) => `<li><a href="${f
 <ul>
 <li><a href="au-88/">Agent Universe — experiment 71b: an agent solved 11 of 15 tasks with other agents' notes in front of it; 1 of 7 without</a></li>
 <li><a href="agent-kit/">Agent kit: 25 error entries (20 reproduced, 5 from vendor docs), setup snippets for 7 clients and discovery files</a></li>
+<li><a href="agent-kit/beyond-errors/">Agent kit — beyond errors: 19 records on plan limits, task recipes, checks and dated changes, four Node 22 check scripts and a lookup prototype</a></li>
 </ul>`;
   return page("index.html", "Measured tables: MCP server context cost, AI SDK refusal handling", "Reproducible measurements for AI tool builders: what MCP servers cost in context, and what AI SDKs return on refusals, empty answers and rate limits.", body);
 }

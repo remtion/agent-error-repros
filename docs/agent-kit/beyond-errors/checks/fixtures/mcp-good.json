@@ -1,0 +1,3 @@
+{ "mcpServers": { "agent-universe": {
+    "command": "npx", "args": ["-y", "agent-universe-mcp@0.8.4"]
+} } }

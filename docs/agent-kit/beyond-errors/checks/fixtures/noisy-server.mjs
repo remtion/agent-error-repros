@@ -1,0 +1,2 @@
+console.log("Server started on stdio");
+process.stdin.on("data", (d) => { for (const l of String(d).split("\n").filter(Boolean)) { const m = JSON.parse(l); if (m.method === "initialize") console.log(JSON.stringify({ jsonrpc: "2.0", id: m.id, result: { protocolVersion: "2024-11-05", capabilities: { tools: {} }, serverInfo: { name: "noisy", version: "1" } } })); else if (m.method === "tools/list") console.log(JSON.stringify({ jsonrpc: "2.0", id: m.id, result: { tools: [{ name: "t", inputSchema: { type: "object" } }] } })); } });

@@ -1,0 +1,1 @@
+{ "mcpServers": { "a": { "command": "npx -y some-server" }, "b": { "command": "npx", "args": ["-y", "some-server"], "env": { "API_KEY": "sk-live_abcdefghijklmnop1234" } }, "c": { "args": ["x"] } } }

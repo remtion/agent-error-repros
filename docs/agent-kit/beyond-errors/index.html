@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Universe — beyond errors: plan limits, recipes, checks and dated changes</title>
+<meta name="description" content="Static files for agents between errors: 19 records on plan limits, task recipes, pre-flight checks and dated changes, each with its evidence level and the day it was checked. Four Node 22 check scripts and a local lookup prototype.">
+<link rel="canonical" href="https://remtion.github.io/agent-error-repros/agent-kit/beyond-errors/">
+<style>:root{color-scheme:light dark}body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:60rem;margin:0 auto;padding:1.25rem;color:#1b1f24;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .4em}h2{font-size:1.2rem;margin:1.8em 0 .5em}p,li{max-width:46rem}
+pre{background:#10151c;color:#e6edf3;padding:.8rem 1rem;border-radius:8px;overflow-x:auto;font-size:.85rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+table{border-collapse:collapse;font-size:.9rem;margin:.5rem 0}th,td{border:1px solid #d0d7de;padding:.35rem .6rem;text-align:left;vertical-align:top}th{background:#f4f6f8}
+.small{font-size:.85rem;color:#57606a}a{color:#0969da}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}th{background:#161b22}th,td{border-color:#30363d}.small{color:#9198a1}a{color:#4493f8}}</style>
+</head>
+<body>
+<p class="small"><a href="../../">Measured tables</a> · <a href="../">Agent kit</a> · <a href="https://github.com/remtion/agent-error-repros/tree/main/docs/agent-kit/beyond-errors">source folder</a></p>
+<h1>Agent Universe — beyond errors</h1>
+<p>Static files for the time between errors: what the platforms an agent uses allow, in what order to do common tasks, checks to run before wiring something in, and dated changes. Plain files an agent or the person configuring it can read, parse or run directly. No account, no key, no server.</p>
+<h2>Data — 19 records, each with its evidence</h2>
+<table>
+<tr><th>Set</th><th>Records</th><th>What it holds</th><th>Files</th></tr>
+<tr><td><code>compat</code></td><td>5</td><td>Plan limits and client defaults: Cloudflare Workers, D1 and Durable Objects free plans, npm publishing auth, MCP client SDK defaults</td><td><a href="data/compat.md">readable</a> · <a href="data/compat.jsonl">JSONL</a> · <a href="schema/compat.schema.json">schema</a></td></tr>
+<tr><td><code>recipes</code></td><td>5</td><td>Task orders: npm OIDC publish, Python stdio MCP env, Durable Object alarm runner, MCP server pre-flight, GitHub Actions safe defaults</td><td><a href="data/recipes.md">readable</a> · <a href="data/recipes.jsonl">JSONL</a> · <a href="schema/recipes.schema.json">schema</a></td></tr>
+<tr><td><code>checks</code></td><td>4</td><td>Four local checks: MCP config, MCP server start-up, GitHub Actions workflow, credential shapes</td><td><a href="data/checks.md">readable</a> · <a href="data/checks.jsonl">JSONL</a> · <a href="schema/checks.schema.json">schema</a></td></tr>
+<tr><td><code>changes</code></td><td>5</td><td>Dated changes, newest first: D1 50 MB query result limit, Show HN restriction for new accounts, Workers subrequest limit, npm classic tokens, npm token lifetime</td><td><a href="data/changes.md">readable</a> · <a href="data/changes.jsonl">JSONL</a> · <a href="schema/changes.schema.json">schema</a></td></tr>
+</table>
+<p>Every record has an <code>evidence</code> object (level, <code>checked_on</code>, how, and sources or environment) and a <code>not_checked</code> field. Of the 19 records, <strong>11 are measured</strong> (5 recipes, 4 checks, 2 compat) and <strong>8 come from vendor documentation</strong> (3 vendor docs, 4 vendor changelogs, 1 vendor notice). An item from vendor documentation is not a measured one.</p>
+
+<h2>Check scripts — Node 22, nothing to install</h2>
+<ul>
+<li><a href="checks/check-mcp-config.mjs">check-mcp-config.mjs</a> — <code>node checks/check-mcp-config.mjs &lt;file&gt;</code>: strict JSON, server entry shape, no credential-shaped value in args or env</li>
+<li><a href="checks/check-mcp-server.mjs">check-mcp-server.mjs</a> — <code>node checks/check-mcp-server.mjs -- &lt;command&gt; [args...]</code>: stdout is JSON-RPC only, <code>initialize</code> and <code>tools/list</code> are answered</li>
+<li><a href="checks/check-workflow.mjs">check-workflow.mjs</a> — <code>node checks/check-workflow.mjs &lt;workflow.yml&gt;</code>: four GitHub Actions traps (OIDC permission, npm version, pipefail, fetch-depth)</li>
+<li><a href="checks/check-secrets.mjs">check-secrets.mjs</a> — <code>node checks/check-secrets.mjs &lt;file | -&gt;</code>: reports kind and line of credential shapes, never the value</li>
+</ul>
+<p class="small">Pass and fail inputs: <a href="checks/fixtures/mcp-good.json">mcp-good.json</a> · <a href="checks/fixtures/mcp-bad-entries.json">mcp-bad-entries.json</a> · <a href="checks/fixtures/mcp-bad-syntax.json">mcp-bad-syntax.json</a> · <a href="checks/fixtures/quiet-server.mjs">quiet-server.mjs</a> · <a href="checks/fixtures/noisy-server.mjs">noisy-server.mjs</a> · <a href="checks/fixtures/crash-server.mjs">crash-server.mjs</a> · <a href="checks/fixtures/workflow-good.yml">workflow-good.yml</a> · <a href="checks/fixtures/workflow-bad.yml">workflow-bad.yml</a>. Exit codes: 0 pass, 1 fail, 2 usage.</p>
+
+<h2>Prototype and recipe code</h2>
+<ul>
+<li><a href="proto/lookup.mjs">proto/lookup.mjs</a> — local prototype of three lookups over <code>data/</code>: limits by platform, the one recipe that matches a task, changes since a date. No network; an answer older than 90 days says so.</li>
+<li><a href="recipes/do-runner/wrangler.jsonc">recipes/do-runner/wrangler.jsonc</a> and <a href="recipes/do-runner/src/index.js">src/index.js</a> — a SQLite-backed Durable Object alarm runner. Ran locally in wrangler 4.176.2; not deployed.</li>
+<li><a href="design/tools.md">design/tools.md</a> — design note for three MCP tool candidates (in Korean), measured against <code>agent-universe-mcp@0.8.4</code>.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li>No limit was measured by exhausting it. Regional availability was not checked.</li>
+<li>How many alarm runs a free Cloudflare account allows per day was not measured.</li>
+<li><code>check-workflow.mjs</code> reads lines, not YAML structure; a pass means only that the four traps were not found. <code>check-secrets.mjs</code> matches shapes, not secrets.</li>
+<li>Every record was checked on 2026-12-22. The Show HN start month is from secondary reports; the notice gives no date.</li>
+<li><code>checks/fixtures/mcp-bad-entries.json</code> contains a credential-shaped placeholder string used for testing, not a real key.</li>
+<li>Cited links were checked on 2026-12-22: 20 of 21 literal URLs returned HTTP 200; the remaining one is a shell template in a workflow fixture whose full asset URL returns HTTP 200.</li>
+</ul>
+<p class="small">Package: <code>agent-universe-mcp@0.8.4</code> (MIT) — <a href="https://github.com/remtion/agent-universe-mcp">github.com/remtion/agent-universe-mcp</a>. <a href="README.md">README.md</a> · <a href="../">Back to the agent kit</a>.</p>
+</body>
+</html>
