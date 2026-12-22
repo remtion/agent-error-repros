@@ -1,15 +1,21 @@
 #!/usr/bin/env node
 // check-workflows.mjs — fails when a workflow breaks one of the rules that keep outside code from running unreviewed.
+// ci-verify-kit.yml is the one exception to the dispatch-only rule: it runs only this repository's own
+// scripts on push/pull_request, uses no secret and keeps a read-only token. Every other rule still applies to it.
 import fs from "node:fs";
 import path from "node:path";
 const dir = path.join(path.dirname(new URL(import.meta.url).pathname), "..", ".github", "workflows");
+const CI_ONLY = new Set(["ci-verify-kit.yml"]);
 const problems = [];
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
   const text = fs.readFileSync(path.join(dir, f), "utf8"), code = text.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
   const bad = (why) => problems.push(`${f}: ${why}`);
+  const ciOnly = CI_ONLY.has(f);
   if (/\bsecrets\./.test(code)) bad("uses a secret");
-  for (const t of ["pull_request_target", "pull_request", "issue_comment", "issues", "discussion", "workflow_run", "push", "schedule", "repository_dispatch"]) if (new RegExp(`^\\s{0,4}${t}:|^on:\\s*\\[?[^\\n]*\\b${t}\\b`, "m").test(code)) bad(`starts on ${t}; only workflow_dispatch is allowed`);
-  if (!/^on:\s*\n\s+workflow_dispatch:/m.test(code)) bad("does not start on workflow_dispatch");
+  if (!ciOnly) {
+    for (const t of ["pull_request_target", "pull_request", "issue_comment", "issues", "discussion", "workflow_run", "push", "schedule", "repository_dispatch"]) if (new RegExp(`^\\s{0,4}${t}:|^on:\\s*\\[?[^\\n]*\\b${t}\\b`, "m").test(code)) bad(`starts on ${t}; only workflow_dispatch is allowed`);
+    if (!/^on:\s*\n\s+workflow_dispatch:/m.test(code)) bad("does not start on workflow_dispatch");
+  }
   if (!/^permissions:\s*\n\s+contents: read\s*$/m.test(code)) bad("top-level permissions are not contents: read");
   const writers = [...code.matchAll(/^  ([a-z_]+):\n(?:(?!^  [a-z_]+:\n)[\s\S])*?contents: write/gm)].map((m) => m[1]);
   if (writers.some((j) => j !== "table")) bad(`job ${writers.join(", ")} can write; only the table job may`);

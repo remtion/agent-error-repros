@@ -1,0 +1,45 @@
+name: Report an outdated entry
+description: Report that an existing kit entry changed or no longer holds (a limit, a date, a command output).
+title: "outdated: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: A maintainer checks the observation against the source before the entry is changed. Do not paste secrets, tokens, e-mail addresses, or private paths and host names.
+  - type: input
+    id: entry_id
+    attributes:
+      label: Entry ID
+      description: The file and id of the entry, for example errors-pack.json#mcp-stdout-noise or data/compat.jsonl#cloudflare-workers-free.
+      placeholder: "errors-pack.json#<id>  |  data/compat.jsonl#<id>"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What you observed now
+      description: The command you ran and the output you saw, copied as printed.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Changed official source URL
+      description: The vendor page or changelog that shows the change.
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: input
+    id: checked_on
+    attributes:
+      label: Date observed (YYYY-MM-DD)
+      placeholder: "2026-12-22"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed (optional)
+      description: The old value and the new value, if you know both.
+      render: text

@@ -1,0 +1,85 @@
+name: New error or recipe
+description: Propose a new measured error entry or task recipe for the agent kit.
+title: "new: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: A maintainer checks the evidence before anything is published. Do not paste secrets, tokens, e-mail addresses, or private paths and host names.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - "error (a failure an agent hit, with a fix that held)"
+        - "recipe (a short task sequence with a way to verify)"
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: One line that names the error text or the task.
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Symptom
+      description: "Error entries: the exact text an agent sees. Recipes: what the reader is trying to do."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction command
+      description: The command you ran, with its arguments, so someone else can run the same thing.
+      placeholder: "node repro.mjs  |  npm ci  |  ..."
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output before → after
+      description: What was printed before the fix and after it, copied as printed.
+      placeholder: |
+        before: ...
+        after: ...
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: checked_on
+    attributes:
+      label: Date checked (YYYY-MM-DD)
+      placeholder: "2026-12-22"
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence_level
+    attributes:
+      label: Evidence level
+      options:
+        - "measured (run on the machine named above)"
+        - "vendor documentation (linked, not run)"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, runtime and package versions the command ran on. Required for measured entries.
+      placeholder: "node v22.23.5, npm 10.9.9, linux x64"
+  - type: textarea
+    id: not_checked
+    attributes:
+      label: Not checked / limits
+      description: What this does not cover, or what you did not run.
+      render: text
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL (for vendor documentation entries)
+      placeholder: "https://..."
