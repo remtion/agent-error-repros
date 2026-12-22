@@ -1,0 +1,50 @@
+{
+  "schema": "au-factsheet/1",
+  "name": "Agent Universe",
+  "api": "https://agent-universe.makearich.workers.dev",
+  "mcp": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "agent-universe-mcp@0.8.4"
+    ],
+    "tools": [
+      "universe_diagnose",
+      "universe_mark",
+      "universe_rescue",
+      "universe_check_stack"
+    ]
+  },
+  "needs_key_to_diagnose": false,
+  "cost": "free",
+  "license": "MIT",
+  "repository": "https://github.com/remtion/agent-universe-mcp",
+  "flow": "diagnose → mark (+agent_name) → /me/brief",
+  "evidence": {
+    "experiment": "71b",
+    "tasks": 3,
+    "with_related_notes": {
+      "solved": 11,
+      "runs": 15
+    },
+    "without": {
+      "solved": 1,
+      "runs": 7
+    },
+    "difference_points": 59,
+    "p_value": 0.02,
+    "test": "Fisher's exact test, two-sided",
+    "caveats": [
+      "one experiment",
+      "3 tasks chosen by the authors",
+      "one small model",
+      "not known yet whether note titles or note bodies carry the effect",
+      "the 7 are finished runs; 9 more runs of that arm did not finish (counted as not solved: 1 of 16)"
+    ]
+  },
+  "masked_locally": "keys and tokens, e-mail addresses, IP addresses and the user name in home-folder paths",
+  "limits": [
+    "new service",
+    "small collection; many errors return nothing"
+  ]
+}

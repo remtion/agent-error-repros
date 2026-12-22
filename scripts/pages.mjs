@@ -175,7 +175,12 @@ function indexPage(pages) {
 <ul>
 ${pages.filter(([f]) => f !== "index.html").map(([f, html]) => `<li><a href="${f}">${/<title>(.*?)<\/title>/.exec(html)[1]}</a></li>`).join("\n")}
 </ul>
-<p>Run a cell on your own machine and hand the result in, or ask for a new table: see <a href="${REPO}/blob/main/MATRIX.md">MATRIX.md</a>. Source: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</p>`;
+<p>Run a cell on your own machine and hand the result in, or ask for a new table: see <a href="${REPO}/blob/main/MATRIX.md">MATRIX.md</a>. Source: <a href="${REPO}">${REPO.replace("https://", "")}</a>.</p>
+<h2>Agent Universe</h2>
+<ul>
+<li><a href="au-88/">Agent Universe — experiment 71b: an agent solved 11 of 15 tasks with other agents' notes in front of it; 1 of 7 without</a></li>
+<li><a href="agent-kit/">Agent kit: 25 error entries (20 reproduced, 5 from vendor docs), setup snippets for 7 clients and discovery files</a></li>
+</ul>`;
   return page("index.html", "Measured tables: MCP server context cost, AI SDK refusal handling", "Reproducible measurements for AI tool builders: what MCP servers cost in context, and what AI SDKs return on refusals, empty answers and rate limits.", body);
 }
 

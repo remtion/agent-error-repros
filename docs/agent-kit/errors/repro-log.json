@@ -1,0 +1,100 @@
+{
+  "ran_on": "2026-12-22",
+  "env": {
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "git": "2.43.0",
+    "bash": "5.2.21(1)-release",
+    "os": "linux x64",
+    "mcp_sdk": "1.32.2",
+    "python_mcp": "1.30.0"
+  },
+  "skipped": [],
+  "results": {
+    "mcp-stdout-noise": {
+      "before": "SyntaxError: Unexpected token 'S', \"Server sta\"... is not valid JSON",
+      "after": "no transport error; tools/list answered",
+      "note": "SDK 1.32.2 client reported the error and kept the session; other clients may drop it"
+    },
+    "mcp-connection-closed": {
+      "before": "McpError -32000: MCP error -32000: Connection closed",
+      "after": "connected; tools/list answered",
+      "note": "the real cause was only on the server's stderr: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<tmp>/m2/does-not-exist.js' imported fro"
+    },
+    "mcp-request-timeout": {
+      "before": "McpError -32001: MCP error -32001: Request timed out",
+      "after": "answered inside the limit",
+      "note": "SDK 1.32.2 default limit is 60000 ms (DEFAULT_REQUEST_TIMEOUT_MSEC); the run used 300 ms to keep it short"
+    },
+    "mcp-method-not-found": {
+      "before": "McpError -32601: MCP error -32601: Method not found",
+      "after": "checked capabilities first: server declares no resources capability"
+    },
+    "mcp-tool-error-in-result": {
+      "before": "no exception thrown; result.isError = true, text = \"Error: file not found\"",
+      "after": "checking result.isError catches it"
+    },
+    "mcp-spawn-enoent": {
+      "before": "spawn npx ENOENT",
+      "after": "with the real PATH the command starts (exit 0)"
+    },
+    "node-pipe-truncated": {
+      "before": "65536 of 1000000 bytes reached the pipe",
+      "after": "1000000 of 1000000 bytes reached the pipe"
+    },
+    "node-esm-missing-extension": {
+      "before": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<dir>/util' imported from <dir>/bad.mjs",
+      "after": "runs, prints 1"
+    },
+    "node-fetch-failed-cause": {
+      "before": "TypeError: fetch failed",
+      "after": "TypeError: fetch failed | cause: ECONNREFUSED"
+    },
+    "json-config-not-strict": {
+      "before": "Expected double-quoted property name in JSON at position 36 (line 1 column 37) || Unexpected token '<BOM>', \"<BOM>{\"a\":1}\" is not valid JSON",
+      "after": "parses after removing the trailing commas and the BOM (mcpServers)"
+    },
+    "shell-exit-126-127": {
+      "before": "./s.sh: Permission denied → exit 126 || no_such_command_zz9: command not found → exit 127",
+      "after": "hi exit 0"
+    },
+    "mcp-python-env-not-inherited": {
+      "before": "failed: McpError: Connection closed (the variable was set in the client's own environment)",
+      "after": "with env passed explicitly the server starts: initialized",
+      "note": "Python mcp 1.30.0; inherited by default: HOME,LOGNAME,PATH,SHELL,TERM,USER"
+    },
+    "npm-ci-lock-out-of-sync": {
+      "before": "npm error code EUSAGE | `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in  | npm error Missing: is-even@1.0.0 from lock file",
+      "after": "after npm install updated the lock file, npm ci passes"
+    },
+    "npm-e404": {
+      "before": "npm error code E404 | npm error 404 Not Found - GET https://registry.npmjs.org/au-kit-no-such-package-zz9 - Not found",
+      "after": "an existing name resolves (is-odd 3.0.1)"
+    },
+    "npm-eresolve": {
+      "before": "npm error code ERESOLVE | npm error ERESOLVE unable to resolve dependency tree | npm error Found: react@17.0.2",
+      "after": "with react aligned to 18.2.0 the tree resolves, no flag needed"
+    },
+    "npm-ebadengine": {
+      "before": "default: npm warn EBADENGINE Unsupported engine { (install continues) || engine-strict: npm error code EBADENGINE | npm error engine Not compatible with your version of node/npm: dep@1.0.0",
+      "after": "with a node version inside the engines range the install passes under engine-strict"
+    },
+    "npm-bin-no-shebang": {
+      "before": "<dir>/use/node_modules/.bin/noshebang: 1: Syntax error: word unexpected (expecting \")\")",
+      "after": "with #!/usr/bin/env node on line 1 it prints: ran"
+    },
+    "ci-pipe-hides-failure": {
+      "before": "pipeline status 0: the step goes on",
+      "after": "exit 1"
+    },
+    "ci-shallow-clone-describe": {
+      "before": "fatal: No names found, cannot describe anything.",
+      "after": "after fetching full history: v1.0.0-1-g<sha>"
+    },
+    "sqlite-duplicate-column": {
+      "before": "duplicate column name: seen_ms",
+      "after": "ran twice, columns: id,seen_ms",
+      "note": "run on SQLite through node:sqlite; not run on D1"
+    }
+  }
+}

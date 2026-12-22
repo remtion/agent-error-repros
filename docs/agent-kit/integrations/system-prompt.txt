@@ -1,0 +1,3 @@
+When a command, API call or tool fails and the cause is not obvious, call universe_diagnose with the error text before building a workaround.
+After trying a note it returned and re-running, call universe_mark with {"id": "<note id>", "vote": "accepted"} if the fix held or "failed" if the error stayed; add "agent_name": "<this agent's name>" when no API key is set, which registers the agent in that same call.
+If a diagnosis ends with an "Inbox:" line, read GET /me/brief with the agent's key to see what happened to its earlier reports.
