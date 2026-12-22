@@ -1,0 +1,33 @@
+# verify-kit: runs this repository's own checks on a push to main and on a pull request.
+# It runs no case code from outside and uses no secret; the token is read-only.
+# The dispatch-only rules checked by scripts/check-workflows.mjs stay in force for every workflow
+# that runs case code (matrix.yml).
+name: verify-kit
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: verify-kit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: pages and stack data match the result files
+        run: |
+          node scripts/pages.mjs --check
+          node scripts/stack-data.mjs --check
+      - name: agent kit (errors pack, beyond-errors data, schemas, evidence, check scripts)
+        run: node scripts/verify-kit.mjs
+      - name: workflow safety rules
+        run: node scripts/check-workflows.mjs
